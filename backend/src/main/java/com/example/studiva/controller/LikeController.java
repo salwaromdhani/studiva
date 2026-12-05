@@ -7,9 +7,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.studiva.model.Like;
+import com.example.studiva.model.ReactionType;
 import com.example.studiva.service.LikeService;
 
-// Un like ne se modifie pas : on aime ou on retire (pas de PUT)
+// Un étudiant garde une seule réaction par publication et peut la changer ou la retirer.
 @RestController
 @RequestMapping("/api/likes")
 public class LikeController {
@@ -33,8 +34,16 @@ public class LikeController {
     // POST /api/likes?etudiantId=1&publicationId=1 → 201
     @PostMapping
     public ResponseEntity<Like> create(@RequestParam Long etudiantId,
-                                       @RequestParam Long publicationId) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.save(etudiantId, publicationId));
+                                       @RequestParam Long publicationId,
+                                       @RequestParam(defaultValue = "HEART") ReactionType reactionType) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+            .body(service.save(etudiantId, publicationId, reactionType));
+    }
+
+    @PutMapping("/{id}/reaction")
+    public Like updateReaction(@PathVariable Long id,
+                               @RequestParam ReactionType reactionType) {
+        return service.updateReaction(id, reactionType);
     }
 
     @DeleteMapping("/{id}")

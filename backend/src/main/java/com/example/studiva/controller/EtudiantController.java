@@ -6,6 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.studiva.dto.EtudiantCreateRequest;
+import com.example.studiva.dto.EtudiantUpdateRequest;
 import com.example.studiva.model.Etudiant;
 import com.example.studiva.service.EtudiantService;
 
@@ -33,13 +35,13 @@ public class EtudiantController {
 
     // POST /api/etudiants → 201
     @PostMapping
-    public ResponseEntity<Etudiant> create(@Valid @RequestBody Etudiant etudiant) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.save(etudiant));
+    public ResponseEntity<Etudiant> create(@Valid @RequestBody EtudiantCreateRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.save(request));
     }
 
     @PutMapping("/{id}")
-    public Etudiant update(@PathVariable Long id, @Valid @RequestBody Etudiant etudiant) {
-        return service.update(id, etudiant);
+    public Etudiant update(@PathVariable Long id, @Valid @RequestBody EtudiantUpdateRequest request) {
+        return service.update(id, request);
     }
 
     // DELETE /api/etudiants/1 → 204

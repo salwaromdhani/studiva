@@ -18,6 +18,10 @@ public class Like {
     @Column(nullable = false, updatable = false)
     private LocalDateTime dateLike;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "reaction_type", length = 16)
+    private ReactionType reactionType = ReactionType.HEART;
+
     // Étudiant qui aime
     @ManyToOne
     @JoinColumn(name = "etudiant_id", nullable = false)
@@ -39,6 +43,14 @@ public class Like {
 
     public LocalDateTime getDateLike() { return dateLike; }
     public void setDateLike(LocalDateTime dateLike) { this.dateLike = dateLike; }
+
+    public ReactionType getReactionType() {
+        return reactionType == null ? ReactionType.HEART : reactionType;
+    }
+
+    public void setReactionType(ReactionType reactionType) {
+        this.reactionType = reactionType == null ? ReactionType.HEART : reactionType;
+    }
 
     public Etudiant getEtudiant() { return etudiant; }
     public void setEtudiant(Etudiant etudiant) { this.etudiant = etudiant; }

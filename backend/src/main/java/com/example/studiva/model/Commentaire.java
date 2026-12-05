@@ -18,6 +18,10 @@ public class Commentaire {
     @Column(nullable = false, length = 500)
     private String contenu;
 
+    @Size(max = 255)
+    @Pattern(regexp = "(?i)^(https?://[^\\s]+)?$", message = "L'URL de l'image doit commencer par http:// ou https://")
+    private String imageUrl;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime dateCommentaire;
 
@@ -42,6 +46,9 @@ public class Commentaire {
 
     public String getContenu() { return contenu; }
     public void setContenu(String contenu) { this.contenu = contenu; }
+
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 
     public LocalDateTime getDateCommentaire() { return dateCommentaire; }
     public void setDateCommentaire(LocalDateTime dateCommentaire) { this.dateCommentaire = dateCommentaire; }

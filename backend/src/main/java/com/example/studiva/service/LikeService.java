@@ -9,6 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.example.studiva.model.Etudiant;
 import com.example.studiva.model.Like;
 import com.example.studiva.model.Publication;
+import com.example.studiva.model.ReactionType;
 import com.example.studiva.repository.EtudiantRepository;
 import com.example.studiva.repository.LikeRepository;
 import com.example.studiva.repository.PublicationRepository;
@@ -39,6 +40,14 @@ public class LikeService {
     }
 
     public Like save(Long etudiantId, Long publicationId) {
+        return save(etudiantId, publicationId, ReactionType.HEART);
+    }
+
+    public Like save(Long etudiantId, Long publicationId, ReactionType reactionType) {
+        if (reactionType == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Type de réaction obligatoire");
+        }
+
         // Règle métier : un seul like par étudiant et par publication
         if (repository.existsByEtudiantIdAndPublicationId(etudiantId, publicationId)) {
             throw new ResponseStatusException(
@@ -56,6 +65,17 @@ public class LikeService {
         Like like = new Like();
         like.setEtudiant(etudiant);
         like.setPublication(publication);
+        like.setReactionType(reactionType);
+        return repository.save(like);
+    }
+
+    public Like updateReaction(Long likeId, ReactionType reactionType) {
+        if (reactionType == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Type de réaction obligatoire");
+        }
+
+        Like like = findById(likeId);
+        like.setReactionType(reactionType);
         return repository.save(like);
     }
 

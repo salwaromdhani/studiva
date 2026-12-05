@@ -25,7 +25,15 @@ public class Publication {
     private String contenu;
 
     @Size(max = 255)
+    @Pattern(regexp = "(?i)^(https?://[^\\s]+)?$", message = "L'URL de l'image doit commencer par http:// ou https://")
     private String imageUrl;
+
+    @Size(max = 2048)
+    @Pattern(
+        regexp = "(?i)^(/uploads/videos/[0-9a-f-]+\\.(mp4|webm))?$",
+        message = "La vidéo doit être un fichier MP4 ou WebM importé"
+    )
+    private String videoUrl;
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime datePublication;
@@ -68,6 +76,9 @@ public class Publication {
 
     public String getImageUrl() { return imageUrl; }
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+
+    public String getVideoUrl() { return videoUrl; }
+    public void setVideoUrl(String videoUrl) { this.videoUrl = videoUrl; }
 
     public LocalDateTime getDatePublication() { return datePublication; }
     public void setDatePublication(LocalDateTime datePublication) { this.datePublication = datePublication; }

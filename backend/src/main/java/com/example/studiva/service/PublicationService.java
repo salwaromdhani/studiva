@@ -52,6 +52,7 @@ public class PublicationService {
         Publication ancienne = findById(id);
         ancienne.setContenu(nouvelle.getContenu());
         ancienne.setImageUrl(nouvelle.getImageUrl());
+        ancienne.setVideoUrl(nouvelle.getVideoUrl());
         return repository.save(ancienne);
     }
 
@@ -85,5 +86,15 @@ public class PublicationService {
         }
         publication.getHashtags().add(hashtag);
         return repository.save(publication);
+    }
+
+    @Transactional
+    public void retirerHashtag(Long publicationId, Long hashtagId) {
+        Publication publication = findById(publicationId);
+        Hashtag hashtag = hashtagRepository.findById(hashtagId)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "Hashtag introuvable"));
+        publication.getHashtags().remove(hashtag);
+        repository.save(publication);
     }
 }

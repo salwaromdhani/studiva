@@ -33,6 +33,25 @@ public class Etudiant {
     @Column(nullable = false, unique = true)
     private String email;
 
+    @Size(max = 2048, message = "L'URL de la photo ne peut dépasser 2048 caractères")
+    @Column(length = 2048)
+    private String imageUrl;
+
+    @Column(length = 100)
+    private String etablissement;
+
+    @Column(length = 20)
+    private String niveau;
+
+    @Column(length = 2)
+    private String annee;
+
+    @Column(length = 120)
+    private String filiere;
+
+    @Column(length = 50)
+    private String classeGroupe;
+
     // Accepté quand on l'envoie, mais jamais affiché dans les réponses
     @NotBlank(message = "Le mot de passe est obligatoire")
     @Size(min = 8, max = 100, message = "Le mot de passe doit contenir au moins 8 caractères")
@@ -68,6 +87,14 @@ public class Etudiant {
     @JsonIgnore
     private List<Abonnement> abonnes = new ArrayList<>();
 
+    @OneToMany(mappedBy = "expediteur", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private List<Message> messagesEnvoyes = new ArrayList<>();
+
+    @OneToMany(mappedBy = "destinataire", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private List<Message> messagesRecus = new ArrayList<>();
+
     // Remplit la date automatiquement avant l'enregistrement
     @PrePersist
     public void avantEnregistrement() {
@@ -86,6 +113,24 @@ public class Etudiant {
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
+
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+
+    public String getEtablissement() { return etablissement; }
+    public void setEtablissement(String etablissement) { this.etablissement = etablissement; }
+
+    public String getNiveau() { return niveau; }
+    public void setNiveau(String niveau) { this.niveau = niveau; }
+
+    public String getAnnee() { return annee; }
+    public void setAnnee(String annee) { this.annee = annee; }
+
+    public String getFiliere() { return filiere; }
+    public void setFiliere(String filiere) { this.filiere = filiere; }
+
+    public String getClasseGroupe() { return classeGroupe; }
+    public void setClasseGroupe(String classeGroupe) { this.classeGroupe = classeGroupe; }
 
     public String getMotDePasse() { return motDePasse; }
     public void setMotDePasse(String motDePasse) { this.motDePasse = motDePasse; }
@@ -107,4 +152,10 @@ public class Etudiant {
 
     public List<Abonnement> getAbonnes() { return abonnes; }
     public void setAbonnes(List<Abonnement> abonnes) { this.abonnes = abonnes; }
+
+    public List<Message> getMessagesEnvoyes() { return messagesEnvoyes; }
+    public void setMessagesEnvoyes(List<Message> messagesEnvoyes) { this.messagesEnvoyes = messagesEnvoyes; }
+
+    public List<Message> getMessagesRecus() { return messagesRecus; }
+    public void setMessagesRecus(List<Message> messagesRecus) { this.messagesRecus = messagesRecus; }
 }

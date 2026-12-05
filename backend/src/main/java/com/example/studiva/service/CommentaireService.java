@@ -55,6 +55,9 @@ public class CommentaireService {
     public Commentaire update(Long id, Commentaire nouveau) {
         Commentaire ancien = findById(id);
         ancien.setContenu(nouveau.getContenu());
+        if (nouveau.getImageUrl() != null) {
+            ancien.setImageUrl(nouveau.getImageUrl().trim());
+        }
         return repository.save(ancien);
     }
 

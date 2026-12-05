@@ -41,6 +41,13 @@ public class HashtagService {
 
     public Hashtag update(Long id, Hashtag nouveau) {
         Hashtag ancien = findById(id);
+        if (!ancien.getNom().equals(nouveau.getNom())
+                && repository.findByNom(nouveau.getNom())
+                    .filter(existant -> !existant.getId().equals(id))
+                    .isPresent()) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT, "Ce hashtag existe déjà");
+        }
         ancien.setNom(nouveau.getNom());
         return repository.save(ancien);
     }
