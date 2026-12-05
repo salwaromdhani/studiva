@@ -1,0 +1,199 @@
+<main class="messages-page">
+  <!-- L’écran alterne entre la vérification de session, la connexion et la messagerie. -->
+  <header class="messages-heading">
+    <div>
+      <p class="messages-kicker">ÉCHANGES ENTRE ÉTUDIANTS</p>
+      <h1>Messages privés</h1>
+      <p>Discutez directement avec les étudiants de votre communauté.</p>
+    </div>
+    <div *ngIf="currentStudent" class="session-controls">
+      <span>Connecté·e : <strong>{{ currentStudent.prenom }} {{ currentStudent.nom }}</strong></span>
+      <button type="button" class="secondary-button" [disabled]="submitting" (click)="logout()">Se déconnecter</button>
+    </div>
+  </header>
+
+  <p *ngIf="errorMessage" class="messages-notice error" role="alert">{{ errorMessage }}</p>
+  <p *ngIf="successMessage" class="messages-notice success" role="status">{{ successMessage }}</p>
+
+  <section *ngIf="!authReady" class="messages-state" role="status">Vérification de la session...</section>
+
+  <!-- Les conversations ne s’affichent qu’après authentification du profil. -->
+  <section *ngIf="authReady && !currentStudent" class="login-card">
+    <div class="login-icon" aria-hidden="true">✉</div>
+    <p class="messages-kicker">CONNEXION REQUISE</p>
+    <h2>Accéder à vos conversations</h2>
+    <p class="login-description">Connectez-vous avec l’adresse e-mail et le mot de passe de votre compte étudiant.</p>
+    <form class="login-form" (ngSubmit)="login()">
+      <label>
+        Adresse e-mail
+        <input
+          [(ngModel)]="email"
+          name="email"
+          type="email"
+          autocomplete="username"
+          required
+          maxlength="160"
+        />
+      </label>
+      <label>
+        Mot de passe
+        <input
+          [(ngModel)]="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          maxlength="100"
+        />
+      </label>
+      <button type="submit" class="primary-button" [disabled]="submitting">
+        {{ submitting ? 'Connexion...' : 'Se connecter' }}
+      </button>
+    </form>
+    <a routerLink="/etudiants/nouveau">Créer un compte étudiant</a>
+  </section>
+
+  <!-- Le panneau gauche choisit un interlocuteur; le panneau droit affiche son échange. -->
+  <section *ngIf="authReady && currentStudent" class="messenger-card">
+    <aside class="conversation-sidebar" aria-label="Conversations">
+      <div class="conversation-sidebar-heading">
+        <h2>Conversations</h2>
+        <span>{{ conversations.length }}</span>
+      </div>
+      <label *ngIf="conversations.length" class="conversation-search">
+        <span>Rechercher une conversation</span>
+        <input
+          [(ngModel)]="conversationSearchQuery"
+          name="conversationSearch"
+          type="search"
+          placeholder="Nom, filière, message..."
+        />
+      </label>
+      <p *ngIf="!conversations.length" class="empty-conversations">
+        Pas encore de conversation. Choisissez un étudiant pour commencer.
+      </p>
+      <p *ngIf="conversations.length && !filteredConversations.length" class="empty-conversations">
+        Aucune conversation ne correspond à cette recherche.
+      </p>
+      <button
+        *ngFor="let conversation of filteredConversations"
+        type="button"
+        class="conversation-item"
+        [class.selected]="activeConversationId === conversation.student.id"
+        [attr.aria-current]="activeConversationId === conversation.student.id ? 'true' : null"
+        (click)="selectConversation(conversation.student.id)"
+      >
+        <span class="conversation-avatar">{{ conversation.student.prenom.charAt(0) }}{{ conversation.student.nom.charAt(0) }}</span>
+        <span class="conversation-preview">
+          <strong>{{ conversation.student.prenom }} {{ conversation.student.nom }}</strong>
+          <span>{{ conversation.lastMessage.contenu }}</span>
+          <small *ngIf="conversation.student.filiere" class="academic-meta">
+            {{ conversation.student.filiere }}<span *ngIf="conversation.student.annee"> · {{ conversation.student.annee }}</span>
+          </small>
+        </span>
+      </button>
+    </aside>
+
+    <section class="conversation-panel" aria-label="Conversation sélectionnée">
+      <header class="conversation-header">
+        <label>
+          <span>Destinataire</span>
+          <select
+            [ngModel]="activeConversationId"
+            name="recipient"
+            [disabled]="!contacts.length || loading"
+            (ngModelChange)="selectConversation($event)"
+          >
+            <option [ngValue]="null">Choisir un étudiant</option>
+            <option *ngFor="let student of contacts" [ngValue]="student.id">
+              {{ student.prenom }} {{ student.nom }}{{ student.filiere ? ' · ' + student.filiere : '' }}
+            </option>
+          </select>
+        </label>
+        <span class="private-badge">🔒 Échanges privés</span>
+      </header>
+      <p *ngIf="activeContact?.filiere" class="recipient-academics">
+        {{ activeContact?.filiere }}<span *ngIf="activeContact?.annee"> · {{ activeContact?.annee }}</span>
+        <span *ngIf="activeContact?.classeGroupe"> · {{ activeContact?.classeGroupe }}</span>
+      </p>
+
+      <div *ngIf="loading" class="messages-state" role="status">Chargement des conversations...</div>
+      <div *ngIf="!loading && !contacts.length" class="messages-state">
+        Ajoutez un autre étudiant pour démarrer une conversation.
+      </div>
+      <div *ngIf="!loading && contacts.length && activeConversationId === null" class="messages-state">
+        Sélectionnez un étudiant pour afficher ou démarrer une conversation.
+      </div>
+
+      <!-- Les actions d’édition/suppression ne sont proposées que sur les messages du compte. -->
+      <ng-container *ngIf="!loading && activeConversationId !== null">
+        <div class="message-list" aria-live="polite">
+          <p *ngIf="loadingConversation" class="messages-state" role="status">Chargement des messages...</p>
+          <p *ngIf="!loadingConversation && !conversationMessages.length" class="messages-state">
+            Aucun message ici. Envoyez le premier !
+          </p>
+          <article
+            *ngFor="let message of conversationMessages"
+            class="message-bubble"
+            [class.own-message]="isOwnMessage(message)"
+          >
+            <div class="message-meta">
+              <strong>{{ isOwnMessage(message) ? 'Vous' : message.expediteur.prenom }}</strong>
+              <time [attr.datetime]="message.dateEnvoi">{{ message.dateEnvoi | date:"d MMM y 'à' HH:mm" }}</time>
+              <small *ngIf="message.expediteur.filiere" class="academic-meta">
+                {{ message.expediteur.filiere }}<span *ngIf="message.expediteur.annee"> · {{ message.expediteur.annee }}</span>
+              </small>
+            </div>
+            <ng-container *ngIf="editingMessageId !== message.id; else messageEditor">
+              <p class="message-content">{{ message.contenu }}</p>
+              <div *ngIf="isOwnMessage(message)" class="message-actions">
+                <button type="button" (click)="startEdit(message)">Modifier</button>
+                <button type="button" (click)="deleteMessage(message)">Supprimer</button>
+              </div>
+            </ng-container>
+            <ng-template #messageEditor>
+              <textarea [(ngModel)]="editDraft" [name]="'edit-message-' + message.id" maxlength="2000"></textarea>
+              <div class="emoji-picker" role="group" aria-label="Ajouter un emoji au message modifié">
+                <button
+                  *ngFor="let emoji of commonEmojis"
+                  type="button"
+                  [attr.aria-label]="'Insérer ' + emoji"
+                  (click)="appendEmoji(emoji, true)"
+                >{{ emoji }}</button>
+              </div>
+              <div class="message-actions">
+                <button type="button" (click)="saveEdit(message)">Enregistrer</button>
+                <button type="button" (click)="cancelEdit()">Annuler</button>
+              </div>
+            </ng-template>
+          </article>
+        </div>
+
+        <form class="message-composer" (ngSubmit)="sendMessage()">
+          <div class="emoji-picker" role="group" aria-label="Ajouter un emoji au message">
+            <button
+              *ngFor="let emoji of commonEmojis"
+              type="button"
+              [attr.aria-label]="'Insérer ' + emoji"
+              (click)="appendEmoji(emoji)"
+            >{{ emoji }}</button>
+          </div>
+          <textarea
+            [(ngModel)]="draftContent"
+            name="messageContent"
+            maxlength="2000"
+            placeholder="Écrire un message..."
+            aria-label="Contenu du message"
+            [disabled]="submitting"
+          ></textarea>
+          <div class="composer-footer">
+            <span>{{ draftContent.length }}/2000 caractères</span>
+            <button type="submit" class="primary-button" [disabled]="submitting">
+              {{ submitting ? 'Envoi...' : '📨 Envoyer' }}
+            </button>
+          </div>
+        </form>
+      </ng-container>
+    </section>
+  </section>
+</main>

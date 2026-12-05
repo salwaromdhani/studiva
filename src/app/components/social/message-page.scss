@@ -1,0 +1,445 @@
+// Mise en page des états de session, conversations et messages privés.
+.messages-page {
+  margin: 0 auto;
+  max-width: none;
+  width: 100%;
+}
+
+.messages-heading {
+  align-items: flex-end;
+  display: flex;
+  justify-content: space-between;
+}
+
+.messages-heading h1 {
+  color: #22243a;
+  font-size: clamp(29px, 3vw, 36px);
+  letter-spacing: -0.9px;
+  margin: 0;
+}
+
+.messages-kicker {
+  color: #147d9b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  margin: 0 0 8px;
+}
+
+.messages-notice {
+  border-radius: 10px;
+  font-size: 13px;
+  margin: 0 0 13px;
+  padding: 12px 14px;
+}
+
+.messages-notice.error {
+  background: #fff0ef;
+  color: #bd4a43;
+}
+
+.messages-notice.success {
+  background: #eaf8f0;
+  color: #27794b;
+}
+
+.login-card,
+.messenger-card,
+.messages-state {
+  background: var(--studiva-surface);
+  border: 1px solid #dfe5ef;
+  border-radius: 16px;
+  box-shadow: 0 9px 24px rgba(37, 45, 80, 0.045);
+}
+
+.login-card {
+  border-top: 4px solid #1988a5;
+  margin: 12px auto;
+  max-width: 620px;
+  padding: 28px;
+  text-align: center;
+}
+
+.login-card h2 {
+  color: #292a43;
+  font-size: 20px;
+  margin: 0;
+}
+
+.login-description {
+  color: #74778c;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 8px auto 14px;
+  max-width: 420px;
+}
+
+.login-form {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+
+.login-form label,
+.conversation-header label {
+  color: #666980;
+  display: grid;
+  font-size: 11px;
+  font-weight: 700;
+  gap: 6px;
+}
+
+.login-form input,
+.conversation-header select,
+.message-bubble textarea,
+.message-composer textarea {
+  background: var(--studiva-surface-blue);
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  color: #303146;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  padding: 10px 12px;
+}
+
+.login-form input:focus,
+.conversation-header select:focus,
+.message-bubble textarea:focus,
+.message-composer textarea:focus {
+  border-color: #29a2b3;
+  box-shadow: 0 0 0 3px rgba(25, 153, 177, 0.12);
+}
+
+.primary-button,
+.secondary-button {
+  align-items: center;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+.primary-button {
+  background: var(--studiva-gradient);
+  border: 1px solid #126c91;
+  box-shadow: 0 6px 15px rgba(15, 103, 135, 0.2);
+  color: #fff;
+}
+
+.secondary-button {
+  background: var(--studiva-surface-blue);
+  border: 1px solid #d8e0ee;
+  color: #5d627b;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.login-card > a {
+  color: #147d9b;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 12px;
+  text-decoration: none;
+}
+
+.messenger-card {
+  display: grid;
+  grid-template-columns: minmax(210px, 270px) minmax(0, 1fr);
+  min-height: min(70vh, 560px);
+  overflow: hidden;
+}
+
+.conversation-sidebar {
+  background: var(--studiva-surface-blue);
+  border-right: 1px solid #dfe5ef;
+  padding: 18px 12px;
+}
+
+.conversation-sidebar-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 7px 12px;
+}
+
+.conversation-sidebar-heading h2 {
+  color: #292a43;
+  font-size: 16px;
+  margin: 0;
+}
+
+.conversation-item {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  gap: 9px;
+  margin: 3px 0;
+  padding: 9px 7px;
+  text-align: left;
+  width: 100%;
+}
+
+.conversation-item:hover,
+.conversation-item.selected {
+  background: #e4f1f5;
+  border-color: #c9dfe8;
+}
+
+.conversation-avatar {
+  align-items: center;
+  background: var(--studiva-gradient);
+  border-radius: 50%;
+  color: #fff;
+  display: inline-flex;
+  flex: 0 0 36px;
+  font-size: 11px;
+  font-weight: 800;
+  height: 36px;
+  justify-content: center;
+}
+
+.conversation-preview {
+  min-width: 0;
+}
+
+.conversation-preview strong,
+.conversation-preview > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-preview strong {
+  color: #35364c;
+  font-size: 13px;
+}
+
+.conversation-preview > span {
+  color: #85879a;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.conversation-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.conversation-header {
+  align-items: center;
+  border-bottom: 1px solid #e3e7f0;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  padding: 14px 18px;
+}
+
+.conversation-header label {
+  max-width: 300px;
+  width: 100%;
+}
+
+.conversation-header select {
+  height: 39px;
+  width: 100%;
+}
+
+.message-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 11px;
+  max-height: 470px;
+  min-height: 300px;
+  overflow-y: auto;
+  padding: 18px;
+}
+
+.messages-state {
+  box-shadow: none;
+  color: #77798d;
+  font-size: 13px;
+  margin: 18px;
+  padding: 20px;
+  text-align: center;
+}
+
+.message-list > .messages-state {
+  margin: auto;
+  width: min(100%, 400px);
+}
+
+.message-bubble {
+  align-self: flex-start;
+  background: #eef4f8;
+  border: 1px solid #dce6ee;
+  border-radius: 14px 14px 14px 4px;
+  max-width: min(82%, 560px);
+  padding: 10px 12px;
+}
+
+.message-bubble.own-message {
+  align-self: flex-end;
+  background: var(--studiva-gradient-soft);
+  border-color: #c7e1e9;
+  border-radius: 14px 14px 4px 14px;
+}
+
+.message-meta {
+  align-items: baseline;
+  color: #73778d;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 10px;
+  gap: 8px;
+}
+
+.message-meta strong {
+  color: #176f8d;
+}
+
+.message-content {
+  color: #303146;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 7px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.message-actions {
+  display: flex;
+  gap: 9px;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.message-actions button {
+  background: none;
+  border: 0;
+  color: #176f8d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px;
+}
+
+.message-bubble textarea {
+  margin-top: 8px;
+  min-height: 65px;
+  resize: vertical;
+  width: 100%;
+}
+
+.emoji-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.emoji-picker button {
+  background: var(--studiva-surface-blue);
+  border: 1px solid #cbd8e9;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 13px;
+  min-height: 30px;
+  min-width: 31px;
+}
+
+.emoji-picker button:hover {
+  background: #dcebf1;
+}
+
+.message-composer {
+  border-top: 1px solid #e3e7f0;
+  padding: 11px 16px 14px;
+}
+
+.message-composer .emoji-picker {
+  margin: 0 0 8px;
+}
+
+.message-composer textarea {
+  min-height: 75px;
+  resize: vertical;
+  width: 100%;
+}
+
+.composer-footer {
+  align-items: center;
+  color: #85879a;
+  display: flex;
+  font-size: 10px;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  /* La liste et la conversation passent en pile sur les écrans plus petits. */
+  .messages-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .messenger-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .conversation-sidebar {
+    border-bottom: 1px solid #dfe5ef;
+    border-right: 0;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+
+  .message-list {
+    max-height: 420px;
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 22px 17px;
+  }
+
+  .conversation-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .private-badge {
+    align-self: flex-start;
+  }
+
+  .message-bubble {
+    max-width: 94%;
+  }
+
+  .session-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

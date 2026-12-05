@@ -1,0 +1,67 @@
+<a class="back-link" routerLink="/etudiants">← Retour à la communauté</a>
+
+<!-- Les données du profil et les actions sociales attendent la fin du chargement. -->
+<div *ngIf="loading" class="state-card" role="status">Chargement du profil...</div>
+<section *ngIf="student && !loading" class="profile-card">
+  <div class="profile-cover">
+    <span class="cover-orbit cover-orbit-one"></span>
+    <span class="cover-orbit cover-orbit-two"></span>
+  </div>
+  <div class="profile-main">
+    <div class="profile-avatar">
+      <img *ngIf="photoUrl; else profileInitials" [src]="photoUrl" [alt]="'Photo de profil de ' + student.prenom + ' ' + student.nom" />
+      <ng-template #profileInitials><span>{{ initials }}</span></ng-template>
+    </div>
+    <div class="profile-actions">
+      <a class="secondary-button" [routerLink]="['/etudiants', student.id, 'modifier']">✎ Modifier</a>
+    </div>
+    <p class="eyebrow">MEMBRE DE LA COMMUNAUTÉ</p>
+    <h1>{{ student.prenom }} {{ student.nom }}</h1>
+    <p class="profile-subtitle">{{ student.etablissement || 'ESPRIT School of Business (ESB)' }} · {{ student.niveau || 'Étudiant' }}<span *ngIf="student.annee"> · {{ student.annee }}</span></p>
+
+    <!-- Les compteurs et le bouton Suivre dépendent du profil actif sélectionné. -->
+    <div class="social-profile-panel">
+      <div class="social-counts">
+        <span><strong>{{ followerCount }}</strong> abonnés</span>
+        <span><strong>{{ followingCount }}</strong> abonnements</span>
+      </div>
+      <button
+        *ngIf="!isActiveProfile"
+        class="follow-button"
+        type="button"
+        [disabled]="!activeStudent || socialLoading || followSubmitting"
+        (click)="toggleFollow()"
+      >
+        {{ followSubmitting ? 'Mise à jour...' : followingSubscriptionId ? 'Ne plus suivre' : 'Suivre' }}
+      </button>
+      <span *ngIf="isActiveProfile" class="active-profile-note">Profil actif</span>
+    </div>
+    <p *ngIf="!activeStudent && !isActiveProfile" class="social-hint">Choisissez un profil actif pour suivre cet étudiant.</p>
+    <p *ngIf="socialErrorMessage" class="social-error" role="alert">{{ socialErrorMessage }}</p>
+
+    <div class="profile-details">
+      <div class="detail-item">
+        <span class="detail-icon">✉</span>
+        <div><small>Adresse courriel</small><a [href]="'mailto:' + student.email">{{ student.email }}</a></div>
+      </div>
+      <div class="detail-item">
+        <span class="detail-icon">◷</span>
+        <div><small>Inscrit depuis le</small><strong>{{ student.dateInscription | date:'d MMMM y' }}</strong></div>
+      </div>
+      <div *ngIf="student.filiere" class="detail-item">
+        <span class="detail-icon">🎓</span>
+        <div><small>Filière</small><strong>{{ student.filiere }}</strong></div>
+      </div>
+      <div *ngIf="student.classeGroupe" class="detail-item">
+        <span class="detail-icon">▦</span>
+        <div><small>Classe / Groupe</small><strong>{{ student.classeGroupe }}</strong></div>
+      </div>
+    </div>
+    <a class="primary-button" routerLink="/etudiants">Explorer la communauté <span>→</span></a>
+  </div>
+</section>
+<section *ngIf="errorMessage && !loading" class="state-card error-state" role="alert">
+  <h1>Profil indisponible</h1>
+  <p>{{ errorMessage }}</p>
+  <a class="primary-button" routerLink="/etudiants">Retour aux étudiants</a>
+</section>

@@ -1,0 +1,31 @@
+<!-- Une carte résume les informations académiques et expose les actions du profil. -->
+<article class="student-card">
+  <div class="card-top">
+    <img
+      *ngIf="photoUrl; else initialsAvatar"
+      class="avatar"
+      [src]="photoUrl"
+      [alt]="'Photo de profil de ' + student.prenom + ' ' + student.nom"
+    />
+    <ng-template #initialsAvatar><span class="avatar">{{ initials }}</span></ng-template>
+    <span class="member-label"><span></span> ✨ Membre</span>
+  </div>
+  <div class="student-info">
+    <h2>{{ student.prenom }} {{ student.nom }}</h2>
+    <p class="student-email">{{ student.email }}</p>
+    <p *ngIf="student.filiere || student.annee" class="student-academics">
+      {{ student.filiere || student.niveau }}<span *ngIf="student.annee"> · {{ student.annee }}</span>
+      <span *ngIf="student.classeGroupe"> · {{ student.classeGroupe }}</span>
+    </p>
+    <p class="student-date">Membre depuis le {{ student.dateInscription | date:'d MMMM y' }}</p>
+  </div>
+  <div class="card-actions">
+    <a class="profile-link" [routerLink]="['/etudiants', student.id]">👤 Découvrir le profil <span>↗</span></a>
+    <div class="action-group">
+      <a class="edit-link" [routerLink]="['/etudiants', student.id, 'modifier']" [attr.aria-label]="'Modifier ' + student.prenom">✏️</a>
+      <button class="delete-link" type="button" [attr.aria-label]="'Supprimer ' + student.prenom + ' ' + student.nom" (click)="remove.emit(student.id)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>
+      </button>
+    </div>
+  </div>
+</article>

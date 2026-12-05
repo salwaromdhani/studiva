@@ -1,0 +1,166 @@
+<main class="agenda-page">
+  <!-- Le calendrier de démonstration précise où les changements sont enregistrés. -->
+  <header class="agenda-heading">
+    <div>
+      <p class="agenda-kicker"><span></span> TOUTE LA VIE DU CAMPUS</p>
+      <h1>Le calendrier étudiant</h1>
+      <p class="agenda-intro">Cours, examens et rendez-vous importants : gardez le rythme tout au long de l’année.</p>
+    </div>
+    <div class="school-year">
+      <span>ANNÉE UNIVERSITAIRE</span>
+      <strong>{{ schoolYear }}</strong>
+    </div>
+  </header>
+
+  <aside class="sample-notice" role="note">
+    <span class="notice-icon">i</span>
+    <p><strong>Calendrier de démonstration.</strong> Vos ajouts, modifications et suppressions sont enregistrés dans ce navigateur.</p>
+  </aside>
+
+  <p *ngIf="errorMessage" class="agenda-feedback error" role="alert">{{ errorMessage }}</p>
+  <p *ngIf="successMessage" class="agenda-feedback success" role="status">{{ successMessage }}</p>
+
+  <!-- Repères fixes de l’année, séparés des événements personnalisables. -->
+  <section class="annual-dates" aria-label="Dates importantes de l’année">
+    <article class="annual-date" *ngFor="let item of annualDates" [ngClass]="item.tone">
+      <span class="date-marker" aria-hidden="true"></span>
+      <div>
+        <span class="date-kind">{{ item.kind }}</span>
+        <h2>{{ item.label }}</h2>
+        <p>{{ item.date }}</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- Chaque carte affiche les événements du semestre avec ses actions de gestion. -->
+  <section class="semester-list" aria-label="Programme par semestre">
+    <article class="semester-card" *ngFor="let semester of semesters">
+      <header class="semester-heading">
+        <div class="semester-number">{{ semester.number }}</div>
+        <div>
+          <p>ANNÉE UNIVERSITAIRE {{ schoolYear }}</p>
+          <h2>{{ semester.title }}</h2>
+          <span>{{ semester.period }}</span>
+        </div>
+        <span class="semester-count">{{ semester.events.length }} rendez-vous</span>
+        <button
+          class="add-event-button"
+          type="button"
+          [disabled]="!storageReady"
+          [attr.aria-label]="'Ajouter un événement au ' + semester.title.toLowerCase()"
+          (click)="addEvent(semester.number)"
+        >＋ Ajouter</button>
+      </header>
+
+      <div class="event-grid">
+        <article class="event-card" *ngFor="let event of semester.events">
+          <div class="event-photo">
+            <img [src]="event.image" [alt]="event.imageAlt" loading="lazy" />
+            <span class="event-type">{{ event.type }}</span>
+          </div>
+          <div class="event-copy">
+            <p class="event-date">{{ dateLabel(event) }}</p>
+            <p *ngIf="timeLabel(event)" class="event-time">{{ timeLabel(event) }}</p>
+            <h3>{{ event.title }}</h3>
+            <p class="event-description">{{ event.description }}</p>
+            <div class="event-actions">
+              <button
+                type="button"
+                [disabled]="!storageReady"
+                [attr.aria-label]="'Modifier ' + event.title"
+                (click)="editEvent(event)"
+              >Modifier</button>
+              <button
+                class="delete-event-button"
+                type="button"
+                [disabled]="!storageReady"
+                [attr.aria-label]="'Supprimer ' + event.title"
+                (click)="deleteEvent(event)"
+              >Supprimer</button>
+            </div>
+          </div>
+        </article>
+        <p *ngIf="!semester.events.length" class="empty-semester">Aucun événement pour le moment.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- Le même formulaire sert à créer et modifier; le semestre suit la date de début. -->
+  <div *ngIf="isEventFormOpen" class="event-editor-backdrop">
+    <form
+      class="event-editor"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="event-editor-title"
+      (ngSubmit)="saveEvent()"
+    >
+      <header class="event-editor-heading">
+        <div>
+          <p class="section-kicker">{{ editingEventId === null ? 'NOUVEAU RENDEZ-VOUS' : 'MISE À JOUR' }}</p>
+          <h2 id="event-editor-title">{{ editingEventId === null ? 'Ajouter un événement' : 'Modifier l’événement' }}</h2>
+        </div>
+        <button class="editor-close" type="button" aria-label="Fermer" (click)="cancelEventForm()">×</button>
+      </header>
+
+      <div class="event-editor-fields">
+        <label class="editor-wide">
+          Nom de l’événement
+          <input [(ngModel)]="eventDraft.title" name="eventTitle" maxlength="100" required />
+        </label>
+        <label>
+          Catégorie
+          <select [(ngModel)]="eventDraft.type" name="eventType" required>
+            <option *ngFor="let type of eventTypes" [value]="type">{{ type }}</option>
+          </select>
+        </label>
+        <label>
+          Date de début
+          <input
+            [(ngModel)]="eventDraft.startDate"
+            name="eventStartDate"
+            type="date"
+            min="2026-09-01"
+            max="2027-06-30"
+            required
+            (ngModelChange)="onStartDateChange($event)"
+          />
+        </label>
+        <label>
+          Date de fin <span class="optional-label">facultative</span>
+          <input
+            [(ngModel)]="eventDraft.endDate"
+            name="eventEndDate"
+            type="date"
+            min="2026-09-01"
+            max="2027-06-30"
+          />
+        </label>
+        <label>
+          Heure de début <span class="optional-label">facultative</span>
+          <input [(ngModel)]="eventDraft.startTime" name="eventStartTime" type="time" />
+        </label>
+        <label>
+          Heure de fin <span class="optional-label">facultative</span>
+          <input [(ngModel)]="eventDraft.endTime" name="eventEndTime" type="time" />
+        </label>
+        <label class="editor-wide">
+          Description
+          <textarea [(ngModel)]="eventDraft.description" name="eventDescription" rows="3" maxlength="500"></textarea>
+        </label>
+      </div>
+
+      <p class="semester-assignment" aria-live="polite">
+        Classement automatique : <strong>{{ semesterTitle(eventDraft.semesterNumber) }}</strong>
+        selon la date de début.
+      </p>
+      <p *ngIf="formError" class="agenda-feedback error" role="alert">{{ formError }}</p>
+
+      <footer class="event-editor-actions">
+        <button class="editor-cancel" type="button" (click)="cancelEventForm()">Annuler</button>
+        <button class="editor-save" type="submit" [disabled]="!storageReady">
+          {{ editingEventId === null ? 'Ajouter l’événement' : 'Enregistrer les modifications' }}
+        </button>
+      </footer>
+    </form>
+  </div>
+</main>
