@@ -1,8 +1,8 @@
 import { DatePipe, NgIf } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Student } from '../model/student';
-import { getStudentPhotoUrl } from '../service/student-photo';
+import { Student } from '../../model/student';
+import { getStudentPhotoUrl } from '../../service/student-photo';
 
 @Component({
   imports: [DatePipe, NgIf, RouterLink],

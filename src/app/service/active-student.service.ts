@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable, BehaviorSubject, finalize, of, shareReplay, tap } from 'rxjs';
 import { Student } from '../model/student';
-import { StudentService } from './student-service';
+import { StudentService } from './student.service';
 
 @Injectable({ providedIn: 'root' })
 /** Partage la liste des profils et mémorise celui qui agit sur les fonctionnalités sociales. */

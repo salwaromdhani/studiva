@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { ActiveStudentService } from './service/active-student-service';
+import { ActiveStudentService } from './service/active-student.service';
 import { Student } from './model/student';
 import { getStudentPhotoUrl } from './service/student-photo';
 

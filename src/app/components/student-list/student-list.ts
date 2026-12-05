@@ -3,10 +3,10 @@ import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { StudentCard } from '../student-card/student-card';
-import { StudentSearchPipe } from '../service/student-search-pipe';
-import { Student } from '../model/student';
-import { StudentService } from '../service/student-service';
-import { AnneeEtude, FILIERES, NiveauEtude, anneesPourNiveau, filieresPourNiveau } from '../model/filieres';
+import { StudentSearchPipe } from '../../service/student-search-pipe';
+import { Student } from '../../model/student';
+import { StudentService } from '../../service/student.service';
+import { AnneeEtude, FILIERES, NiveauEtude, anneesPourNiveau, filieresPourNiveau } from '../../model/filieres';
 
 /** Charge et filtre les profils, puis transmet les suppressions demandées par les cartes. */
 @Component({

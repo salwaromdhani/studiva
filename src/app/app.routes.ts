@@ -6,43 +6,43 @@ export const routes: Routes = [
   {
     path: 'etudiants',
     loadComponent: () =>
-      import('./student-list/student-list').then(
+      import('./components/student-list/student-list').then(
         (module) => module.StudentListPage,
       ),
   },
   {
     path: 'agenda',
     loadComponent: () =>
-      import('./agenda-page/agenda-page').then((module) => module.AgendaPage),
+      import('./components/agenda-page/agenda-page').then((module) => module.AgendaPage),
   },
   {
     path: 'fil-actualite',
     loadComponent: () =>
-      import('./feed-page/feed-page').then((module) => module.FeedPage),
+      import('./components/feed-page/feed-page').then((module) => module.FeedPage),
   },
   {
     path: 'messages',
     loadComponent: () =>
-      import('./message-page/message-page').then((module) => module.MessagePage),
+      import('./components/message-page/message-page').then((module) => module.MessagePage),
   },
   {
     path: 'etudiants/nouveau',
     loadComponent: () =>
-      import('./student-form/student-form').then(
+      import('./components/student-form/student-form').then(
         (module) => module.StudentFormPage,
       ),
   },
   {
     path: 'etudiants/:id/modifier',
     loadComponent: () =>
-      import('./student-form/student-form').then(
+      import('./components/student-form/student-form').then(
         (module) => module.StudentFormPage,
       ),
   },
   {
     path: 'etudiants/:id',
     loadComponent: () =>
-      import('./student-detail/student-detail').then(
+      import('./components/student-detail/student-detail').then(
         (module) => module.StudentDetailPage,
       ),
   },
