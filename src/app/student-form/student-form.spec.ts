@@ -1,21 +1,30 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { StudentForm } from './student-form';
+import { HttpErrorResponse } from '@angular/common/http';
+import { formatStudentSaveError } from './student-form';
 
-describe('StudentForm', () => {
-  let component: StudentForm;
-  let fixture: ComponentFixture<StudentForm>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [StudentForm],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(StudentForm);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+// S’assure que les erreurs réseau/API deviennent des messages utiles sans détails sensibles.
+describe('formatStudentSaveError', () => {
+  it('explains when the backend cannot be reached', () => {
+    expect(formatStudentSaveError(new HttpErrorResponse({ status: 0 })))
+      .toContain('Impossible de joindre le serveur');
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('shows a useful validation message returned by the API', () => {
+    const error = new HttpErrorResponse({
+      status: 400,
+      error: { message: 'Date invalide' },
+    });
+
+    expect(formatStudentSaveError(error)).toBe('Enregistrement refusé : Date invalide');
+  });
+
+  it('does not expose internal server error details', () => {
+    const error = new HttpErrorResponse({
+      status: 500,
+      error: { message: 'database password rejected' },
+    });
+
+    const message = formatStudentSaveError(error);
+    expect(message).toContain('HTTP 500');
+    expect(message).not.toContain('database password');
   });
 });

@@ -1,5 +1,5 @@
 import { StudentSearchPipe } from './student-search.pipe';
-import { Student } from '../../model/student.model';
+import { Student } from '../model/student.model';
 
 describe('StudentSearchPipe', () => {
   // Les cas vérifient la recherche textuelle, l’absence de filtre et la combinaison des critères.

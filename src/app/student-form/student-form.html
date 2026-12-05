@@ -1,1 +1,154 @@
-<p>student-form works!</p>
+<!-- Le même formulaire sert à inscrire un étudiant ou modifier ses informations. -->
+<a class="back-link" routerLink="/etudiants">← Retour à la communauté</a>
+
+<section class="form-page">
+  <div class="form-heading">
+    <span class="form-icon">✎</span>
+    <p class="eyebrow">{{ isEditing ? 'MISE À JOUR DU PROFIL' : 'NOUVEAU MEMBRE' }}</p>
+    <h1>{{ isEditing ? 'Modifier le profil' : 'Ajouter un étudiant' }}</h1>
+    <p>Complétez les informations pour faire découvrir ce profil à la communauté.</p>
+  </div>
+
+  <div *ngIf="loading" class="form-state" role="status">Chargement du profil...</div>
+  <form *ngIf="showForm && !loading" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="field-row">
+      <label>
+        <span>Prénom <b>*</b></span>
+        <input formControlName="prenom" autocomplete="given-name" placeholder="Ex. Amine" />
+        <small *ngIf="form.controls.prenom.touched && form.controls.prenom.hasError('required')">Le prénom est obligatoire.</small>
+        <small *ngIf="form.controls.prenom.touched && form.controls.prenom.hasError('maxlength')">Le prénom ne peut dépasser 50 caractères.</small>
+      </label>
+      <label>
+        <span>Nom <b>*</b></span>
+        <input formControlName="nom" autocomplete="family-name" placeholder="Ex. Ben Salah" />
+        <small *ngIf="form.controls.nom.touched && form.controls.nom.hasError('required')">Le nom est obligatoire.</small>
+        <small *ngIf="form.controls.nom.touched && form.controls.nom.hasError('maxlength')">Le nom ne peut dépasser 50 caractères.</small>
+      </label>
+    </div>
+
+    <label>
+      <span>Adresse courriel <b>*</b></span>
+      <input formControlName="email" type="email" autocomplete="email" placeholder="nom@universite.tn" />
+      <small *ngIf="form.controls.email.touched && form.controls.email.hasError('required')">L’adresse courriel est obligatoire.</small>
+      <small *ngIf="form.controls.email.touched && form.controls.email.hasError('email')">Saisissez une adresse courriel valide.</small>
+      <small *ngIf="form.controls.email.touched && form.controls.email.hasError('maxlength')">L’adresse ne peut dépasser 160 caractères.</small>
+    </label>
+
+    <!-- Les choix d’année et de filière sont proposés selon le niveau sélectionné. -->
+    <fieldset class="academic-section">
+      <legend>Informations académiques</legend>
+      <label>
+        <span>Établissement</span>
+        <input [value]="etablissement" readonly />
+      </label>
+      <div class="field-row">
+        <label>
+          <span>Niveau d’études <b>*</b></span>
+          <select formControlName="niveau" (change)="onNiveauChange()">
+            <option value="">Choisir un niveau</option>
+            <option *ngFor="let programme of programmes" [value]="programme.niveau">
+              {{ programme.niveau }} ({{ programme.diplome }})
+            </option>
+          </select>
+          <small *ngIf="form.controls.niveau.touched && form.controls.niveau.invalid">Choisissez un niveau d’études.</small>
+        </label>
+        <label>
+          <span>Année universitaire <b>*</b></span>
+          <select formControlName="annee">
+            <option value="">{{ anneesDisponibles.length ? 'Choisir une année' : 'Choisir d’abord un niveau' }}</option>
+            <option *ngFor="let annee of anneesDisponibles" [value]="annee">{{ annee }}</option>
+          </select>
+          <small *ngIf="form.controls.annee.touched && form.controls.annee.invalid">Choisissez une année.</small>
+        </label>
+      </div>
+      <div class="field-row">
+        <label>
+          <span>Filière <b>*</b></span>
+          <select formControlName="filiere">
+            <option value="">{{ filieresDisponibles.length ? 'Choisir une filière' : 'Choisir d’abord un niveau' }}</option>
+            <option *ngFor="let filiere of filieresDisponibles" [value]="filiere">{{ filiere }}</option>
+          </select>
+          <small *ngIf="form.controls.filiere.touched && form.controls.filiere.invalid">Choisissez une filière.</small>
+        </label>
+        <label>
+          <span>Classe / Groupe (facultatif)</span>
+          <input formControlName="classeGroupe" maxlength="50" placeholder="Ex. L2-B" />
+          <small *ngIf="form.controls.classeGroupe.touched && form.controls.classeGroupe.hasError('maxlength')">
+            La classe ou le groupe ne peut dépasser 50 caractères.
+          </small>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- La photo peut venir d’un fichier local ou d’une URL; l’aperçu reste facultatif. -->
+    <div class="profile-image-field">
+      <span class="image-field-label">Photo de profil (facultative)</span>
+      <div class="image-picker">
+        <input
+          #profileImageInput
+          class="file-input"
+          type="file"
+          accept="image/jpeg,image/png"
+          aria-label="Choisir une photo de profil"
+          (change)="selectProfileImage($event)"
+        />
+        <button
+          class="secondary-button"
+          type="button"
+          (click)="profileImageInput.click()"
+        >Choisir une photo</button>
+        <small>JPG ou PNG, 5 Mo maximum.</small>
+      </div>
+      <label for="profileImageUrl">
+        <span class="url-divider">ou saisir une adresse d’image</span>
+        <input
+          id="profileImageUrl"
+          formControlName="imageUrl"
+          type="url"
+          maxlength="2048"
+          placeholder="https://exemple.tn/ma-photo.jpg"
+          (input)="onProfileImageUrlChange()"
+        />
+        <small *ngIf="form.controls.imageUrl.touched && form.controls.imageUrl.hasError('pattern')">
+          Saisissez une URL http(s) ou choisissez une photo depuis votre appareil.
+        </small>
+        <small *ngIf="form.controls.imageUrl.touched && form.controls.imageUrl.hasError('maxlength')">
+          L’adresse de l’image ne peut dépasser 2048 caractères.
+        </small>
+        <small *ngIf="profileImageError" role="alert">{{ profileImageError }}</small>
+      </label>
+      <div *ngIf="profileImagePreview || form.controls.imageUrl.value || selectedProfileImage" class="profile-image-preview">
+        <img *ngIf="profileImagePreview" [src]="profileImagePreview" alt="Aperçu de la photo de profil" />
+        <button
+          *ngIf="form.controls.imageUrl.value || selectedProfileImage"
+          class="secondary-button"
+          type="button"
+          (click)="clearProfileImage()"
+        >Retirer la photo</button>
+      </div>
+    </div>
+
+    <label *ngIf="!isEditing">
+      <span>Mot de passe <b>*</b></span>
+      <input formControlName="motDePasse" type="password" autocomplete="new-password" />
+      <small *ngIf="form.controls.motDePasse.touched && form.controls.motDePasse.hasError('required')">Le mot de passe est obligatoire.</small>
+      <small *ngIf="form.controls.motDePasse.touched && form.controls.motDePasse.hasError('minlength')">Le mot de passe doit contenir au moins 8 caractères.</small>
+      <small *ngIf="form.controls.motDePasse.touched && form.controls.motDePasse.hasError('maxlength')">Le mot de passe ne peut dépasser 100 caractères.</small>
+    </label>
+
+    <p *ngIf="!isEditing" class="password-note">La date d’inscription sera attribuée automatiquement.</p>
+
+    <p *ngIf="errorMessage" class="error-message" role="alert">{{ errorMessage }}</p>
+    <div class="form-actions">
+      <a class="secondary-button" routerLink="/etudiants">Annuler</a>
+      <button class="primary-button" type="submit" [disabled]="submitting || loading">
+        {{ submitting ? 'Enregistrement...' : isEditing ? 'Enregistrer les modifications' : 'Ajouter à la communauté' }}
+      </button>
+    </div>
+  </form>
+
+  <div *ngIf="!showForm && errorMessage && !loading" class="form-load-error" role="alert">
+    <p>{{ errorMessage }}</p>
+    <a class="secondary-button" routerLink="/etudiants">Retour à la communauté</a>
+  </div>
+</section>

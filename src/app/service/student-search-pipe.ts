@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { Student } from '../../model/student';
+import { Student } from '../model/student';
 
 /** Filtre le répertoire par texte et par critères académiques sélectionnés. */
 @Pipe({ name: 'studentSearch', standalone: true })

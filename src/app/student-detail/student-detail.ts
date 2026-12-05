@@ -3,20 +3,20 @@ import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angul
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Observable, forkJoin, finalize, map, of } from 'rxjs';
-import { AbonnementService } from '../../../service/abonnement-service';
-import { Abonnement } from '../../../model/abonnement';
-import { Student } from '../../../model/student';
-import { formatApiError } from '../../../shared/api-error-message';
-import { getStudentPhotoUrl } from '../../../shared/student-photo';
-import { ActiveStudentService } from '../../../service/active-student-service';
-import { StudentService } from '../../../service/student-service';
+import { AbonnementService } from '../service/abonnement-service';
+import { Abonnement } from '../model/abonnement';
+import { Student } from '../model/student';
+import { formatApiError } from '../service/api-error-message';
+import { getStudentPhotoUrl } from '../service/student-photo';
+import { ActiveStudentService } from '../service/active-student-service';
+import { StudentService } from '../service/student-service';
 
 /** Assemble le profil, ses statistiques d’abonnement et l’action suivre/ne plus suivre. */
 @Component({
   imports: [CommonModule, RouterLink],
   standalone: true,
-  styleUrl: './student-detail-page.scss',
-  templateUrl: './student-detail-page.html',
+  styleUrl: './student-detail.scss',
+  templateUrl: './student-detail.html',
 })
 export class StudentDetailPage implements OnInit {
   private readonly changeDetector = inject(ChangeDetectorRef);

@@ -4,21 +4,21 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable, concatMap, finalize, forkJoin, from, map, of, tap, toArray } from 'rxjs';
-import { AbonnementService } from '../../service/abonnement-service';
-import { ActiveStudentService } from '../../service/active-student-service';
-import { CommentaireService } from '../../service/commentaire-service';
-import { HashtagService } from '../../service/hashtag-service';
-import { LikeService } from '../../service/like-service';
-import { PublicationService } from '../../service/publication-service';
-import { Abonnement } from '../../model/abonnement';
-import { Commentaire } from '../../model/commentaire';
-import { Hashtag } from '../../model/hashtag';
-import { Like, ReactionType } from '../../model/like';
-import { Publication } from '../../model/publication';
-import { Student } from '../../model/student';
-import { formatApiError } from '../../shared/api-error-message';
-import { getStudentPhotoUrl } from '../../shared/student-photo';
-import { AnneeEtude, FILIERES, NiveauEtude, anneesPourNiveau, filieresPourNiveau } from '../../model/filieres';
+import { AbonnementService } from '../service/abonnement-service';
+import { ActiveStudentService } from '../service/active-student-service';
+import { CommentaireService } from '../service/commentaire-service';
+import { HashtagService } from '../service/hashtag-service';
+import { LikeService } from '../service/like-service';
+import { PublicationService } from '../service/publication-service';
+import { Abonnement } from '../model/abonnement';
+import { Commentaire } from '../model/commentaire';
+import { Hashtag } from '../model/hashtag';
+import { Like, ReactionType } from '../model/like';
+import { Publication } from '../model/publication';
+import { Student } from '../model/student';
+import { formatApiError } from '../service/api-error-message';
+import { getStudentPhotoUrl } from '../service/student-photo';
+import { AnneeEtude, FILIERES, NiveauEtude, anneesPourNiveau, filieresPourNiveau } from '../model/filieres';
 
 @Component({
   imports: [CommonModule, DatePipe, FormsModule, RouterLink],
