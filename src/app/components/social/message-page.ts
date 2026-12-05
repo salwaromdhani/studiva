@@ -5,11 +5,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
-import { AuthStudent, PrivateMessage } from '../../model/message.model';
-import { Student } from '../../model/student.model';
-import { AuthService } from '../../service/auth.service';
-import { MessageService } from '../../service/message.service';
-import { StudentService } from '../../service/student.service';
+import { AuthStudent, PrivateMessage } from '../../model/message';
+import { Student } from '../../model/student';
+import { AuthService } from '../../service/auth-service';
+import { MessageService } from '../../service/message-service';
+import { StudentService } from '../../service/student-service';
 import { formatApiError } from '../../shared/api-error-message';
 
 @Component({

@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, tap } from 'rxjs';
-import { AuthStudent } from '../model/message.model';
+import { AuthStudent } from '../model/message';
 
 @Injectable({ providedIn: 'root' })
 /** Centralise la connexion, la reprise de session et la déconnexion via l’API. */

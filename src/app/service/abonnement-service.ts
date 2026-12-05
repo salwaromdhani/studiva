@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Abonnement } from '../model/abonnement.model';
+import { Abonnement } from '../model/abonnement';
 
 @Injectable({ providedIn: 'root' })
 /** Regroupe les requêtes qui décrivent les abonnés et les profils suivis. */

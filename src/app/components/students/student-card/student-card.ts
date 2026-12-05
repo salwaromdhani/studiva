@@ -1,7 +1,7 @@
 import { DatePipe, NgIf } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Student } from '../../../model/student.model';
+import { Student } from '../../../model/student';
 import { getStudentPhotoUrl } from '../../../shared/student-photo';
 
 @Component({

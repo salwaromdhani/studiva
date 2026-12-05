@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { ActiveStudentService } from './service/active-student.service';
-import { Student } from './model/student.model';
+import { ActiveStudentService } from './service/active-student-service';
+import { Student } from './model/student';
 import { getStudentPhotoUrl } from './shared/student-photo';
 
 /** Fournit la navigation commune et synchronise le profil utilisé par les actions sociales. */

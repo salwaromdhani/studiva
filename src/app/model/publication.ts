@@ -1,5 +1,5 @@
-import { Student } from './student.model';
-import { Hashtag } from './hashtag.model';
+import { Student } from './student';
+import { Hashtag } from './hashtag';
 
 /** Publication enrichie par l’API avec son auteur, ses médias et ses mots-clés. */
 export interface Publication {

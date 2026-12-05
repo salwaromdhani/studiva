@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Commentaire, CommentairePayload } from '../model/commentaire.model';
+import { Commentaire, CommentairePayload } from '../model/commentaire';
 
 @Injectable({ providedIn: 'root' })
 /** Encapsule la lecture, la création et la modération des commentaires de publication. */

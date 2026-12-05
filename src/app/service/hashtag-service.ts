@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Hashtag, HashtagPayload } from '../model/hashtag.model';
+import { Hashtag, HashtagPayload } from '../model/hashtag';
 
 @Injectable({ providedIn: 'root' })
 /** Fournit l’accès API aux mots-clés qui classent les publications du campus. */

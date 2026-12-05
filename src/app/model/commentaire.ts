@@ -1,5 +1,5 @@
-import { Student } from './student.model';
-import { Publication } from './publication.model';
+import { Student } from './student';
+import { Publication } from './publication';
 
 /** Commentaire reçu de l’API, rattaché à son auteur et à une publication. */
 export interface Commentaire {

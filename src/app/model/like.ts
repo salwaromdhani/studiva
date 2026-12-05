@@ -1,5 +1,5 @@
-import { Student } from './student.model';
-import { Publication } from './publication.model';
+import { Student } from './student';
+import { Publication } from './publication';
 
 /** Valeurs reconnues pour présenter une réaction dans l’interface. */
 export type ReactionType = 'HEART' | 'SMILE' | 'SAD' | 'AGREE';

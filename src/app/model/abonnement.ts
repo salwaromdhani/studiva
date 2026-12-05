@@ -1,4 +1,4 @@
-import { Student } from './student.model';
+import { Student } from './student';
 
 /** Relation entre l’étudiant qui suit un profil et celui qui est suivi. */
 export interface Abonnement {

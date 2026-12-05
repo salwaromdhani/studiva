@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Publication, PublicationPayload } from '../model/publication.model';
+import { Publication, PublicationPayload } from '../model/publication';
 
 @Injectable({ providedIn: 'root' })
 /** Fournit les requêtes de fil, de publication et d’association des hashtags. */

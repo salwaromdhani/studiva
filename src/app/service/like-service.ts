@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Like, ReactionType } from '../model/like.model';
+import { Like, ReactionType } from '../model/like';
 
 @Injectable({ providedIn: 'root' })
 /** Gère les réactions aux publications, dont la création, le changement et le retrait. */

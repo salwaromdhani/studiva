@@ -5,7 +5,7 @@ import {
   MessageCreatePayload,
   MessageUpdatePayload,
   PrivateMessage,
-} from '../model/message.model';
+} from '../model/message';
 
 @Injectable({ providedIn: 'root' })
 /** Encapsule les routes de l’API utilisées pour les conversations et leurs messages. */

@@ -11,8 +11,8 @@ import {
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map, of, switchMap } from 'rxjs';
 import { AnneeEtude, ETABLISSEMENT, FILIERES, Filiere, NiveauEtude, anneesPourNiveau, filieresPourNiveau, isAnneeEtude, isFiliere, isNiveauEtude } from '../../../model/filieres';
-import { StudentCreatePayload, StudentPayload } from '../../../model/student.model';
-import { StudentService } from '../../../service/student.service';
+import { StudentCreatePayload, StudentPayload } from '../../../model/student';
+import { StudentService } from '../../../service/student-service';
 
 /** Traduit les statuts API en erreurs compréhensibles sans exposer les détails internes. */
 export function formatStudentSaveError(error: unknown): string {
