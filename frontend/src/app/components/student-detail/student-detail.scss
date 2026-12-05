@@ -1,0 +1,278 @@
+/* Présentation du profil étudiant, de ses relations sociales et des états d’erreur. */
+.back-link {
+  color: #6d6c82;
+  display: inline-block;
+  font-size: 11px;
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: #147b98;
+}
+
+.profile-card {
+  background: var(--studiva-surface);
+  border: 1px solid #eae8f1;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(34, 30, 75, 0.06);
+  margin: 0 auto;
+  max-width: 1120px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.profile-cover {
+  background:
+    radial-gradient(circle at 83% 19%, rgba(108, 225, 228, 0.3), transparent 26%),
+    radial-gradient(circle at 53% 118%, rgba(105, 194, 213, 0.27), transparent 42%),
+    linear-gradient(115deg, #123657 0%, #105d82 48%, #14a4b2 100%);
+  height: 175px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cover-orbit {
+  border: 1px solid rgba(222, 255, 251, 0.26);
+  border-radius: 50%;
+  height: 245px;
+  position: absolute;
+  right: 6%;
+  top: -99px;
+  transform: rotate(27deg);
+  width: 380px;
+}
+
+.cover-orbit-two {
+  height: 195px;
+  right: 18%;
+  top: -75px;
+  transform: rotate(-31deg);
+  width: 280px;
+}
+
+.profile-main {
+  padding: 0 35px 34px;
+  position: relative;
+}
+
+.profile-avatar {
+  align-items: center;
+  background: linear-gradient(145deg, #d8ebf1, #cde8ed);
+  border: 5px solid #fff;
+  box-shadow: 0 8px 22px rgba(73, 70, 139, 0.18);
+  border-radius: 23px;
+  color: #126f8c;
+  display: flex;
+  font-size: 24px;
+  font-weight: 800;
+  height: 84px;
+  justify-content: center;
+  margin-top: -43px;
+  position: relative;
+  width: 84px;
+}
+
+.profile-avatar img {
+  border: 5px solid #fff;
+  border-radius: 23px;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -31px;
+  min-height: 39px;
+}
+
+.secondary-button,
+.primary-button {
+  align-items: center;
+  border-radius: 9px;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 700;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 15px;
+  text-decoration: none;
+}
+
+.secondary-button {
+  border: 1px solid #e4e2eb;
+  color: #66657b;
+}
+
+.primary-button {
+  background: var(--studiva-gradient);
+  box-shadow: 0 7px 18px rgba(15, 103, 135, 0.22);
+  color: #fff;
+}
+
+.eyebrow {
+  color: #147d9b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin: 21px 0 7px;
+}
+
+h1 {
+  color: #24233e;
+  font-size: 28px;
+  letter-spacing: -0.75px;
+  margin: 0;
+}
+
+.profile-subtitle {
+  color: #858499;
+  font-size: 14px;
+  margin: 7px 0 25px;
+}
+
+.social-profile-panel {
+  align-items: center;
+  background: var(--studiva-gradient-soft);
+  border: 1px solid #c8dfe7;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+}
+
+.social-counts {
+  color: #77788d;
+  display: flex;
+  font-size: 12px;
+  gap: 20px;
+}
+
+.social-counts strong {
+  color: #34344e;
+  font-size: 15px;
+  margin-right: 4px;
+}
+
+.follow-button {
+  background: var(--studiva-gradient);
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 36px;
+  padding: 0 14px;
+}
+
+.follow-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.active-profile-note,
+.social-hint {
+  color: #666987;
+  font-size: 11px;
+}
+
+.social-hint {
+  margin: -12px 0 16px;
+}
+
+.social-error {
+  background: #fff0ef;
+  border-radius: 8px;
+  color: #bd4a43;
+  font-size: 12px;
+  margin: 0 0 15px;
+  padding: 9px 11px;
+}
+
+.profile-details {
+  border-bottom: 1px solid #f0eff4;
+  border-top: 1px solid #f0eff4;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 22px;
+  padding: 18px 0;
+}
+
+.detail-item {
+  align-items: center;
+  display: flex;
+  gap: 11px;
+  min-width: 0;
+}
+
+.detail-icon {
+  align-items: center;
+  background: linear-gradient(145deg, #d9ebf1, #cbe9ee);
+  border-radius: 9px;
+  color: #167a97;
+  display: inline-flex;
+  flex: 0 0 36px;
+  font-size: 16px;
+  height: 36px;
+  justify-content: center;
+}
+
+.detail-item small,
+.detail-item strong,
+.detail-item a {
+  display: block;
+}
+
+.detail-item small {
+  color: #89889b;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.detail-item strong,
+.detail-item a {
+  color: #343349;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.state-card {
+  background: var(--studiva-surface);
+  border: 1px solid #eae8f1;
+  border-radius: 15px;
+  color: #858497;
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 30px;
+  text-align: center;
+  width: 100%;
+}
+
+.error-state h1 {
+  font-size: 20px;
+}
+
+.error-state p {
+  font-size: 13px;
+  margin: 8px 0 17px;
+}
+
+@media (max-width: 560px) {
+  .profile-main {
+    padding: 0 20px 24px;
+  }
+
+  .profile-details {
+    grid-template-columns: 1fr;
+  }
+}

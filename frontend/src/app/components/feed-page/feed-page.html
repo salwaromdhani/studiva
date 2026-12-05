@@ -1,0 +1,749 @@
+<main class="feed-page">
+  <!-- En-tête desktop; la version mobile privilégie les raccourcis de profils. -->
+  <header class="feed-heading">
+    <div>
+      <p class="feed-kicker">LA COMMUNAUTÉ STUDIVA</p>
+      <h1>Fil d’actualité</h1>
+      <p>Partagez vos idées, échangez et suivez la vie du campus.</p>
+    </div>
+    <span class="feed-count"
+      >{{ filteredPublications.length }} publication{{ filteredPublications.length === 1 ? '' : 's' }}</span
+    >
+  </header>
+
+  <!-- Les profils proviennent de la liste réelle des étudiants et ouvrent leur fiche. -->
+  <section class="mobile-community-strip" aria-label="Membres du campus à découvrir">
+    <header class="mobile-community-heading">
+      <div>
+        <p>VOTRE CAMPUS</p>
+        <h2>Communauté</h2>
+      </div>
+      <a routerLink="/etudiants">Explorer <span aria-hidden="true">→</span></a>
+    </header>
+    <div *ngIf="featuredStudents.length; else noFeaturedStudents" class="mobile-community-list">
+      <a
+        *ngFor="let student of featuredStudents"
+        class="mobile-community-profile"
+        [routerLink]="['/etudiants', student.id]"
+        [attr.aria-label]="'Voir le profil de ' + student.prenom + ' ' + student.nom"
+      >
+        <span class="mobile-community-avatar">
+          <img
+            *ngIf="photoUrl(student); else mobileCommunityInitials"
+            [src]="photoUrl(student)"
+            alt=""
+            loading="lazy"
+          />
+          <ng-template #mobileCommunityInitials>
+            <span>{{ student.prenom.charAt(0) }}{{ student.nom.charAt(0) }}</span>
+          </ng-template>
+        </span>
+        <span class="mobile-community-name">{{ student.id === currentStudent?.id ? 'Vous' : student.prenom }}</span>
+      </a>
+    </div>
+    <ng-template #noFeaturedStudents>
+      <p class="mobile-community-empty">Ajoutez des profils pour découvrir la communauté.</p>
+    </ng-template>
+  </section>
+
+  <!-- Les filtres restent disponibles sur mobile dans un panneau repliable. -->
+  <section class="feed-filters" aria-label="Rechercher et filtrer le fil d’actualité">
+    <details class="feed-filter-panel">
+      <summary class="feed-filter-summary" aria-label="Ouvrir les filtres de recherche">
+        <span class="feed-filter-summary-label">Filtres</span>
+        <span aria-hidden="true">⌕</span>
+      </summary>
+      <div class="feed-filter-content">
+        <label class="feed-search">
+          <span>Recherche</span>
+          <input [(ngModel)]="feedSearchQuery" name="feedSearch" type="search" placeholder="Publication, commentaire, nom, filière..." />
+        </label>
+        <label>
+          <span>Niveau</span>
+          <select [(ngModel)]="academicLevelFilter" name="feedLevel" (ngModelChange)="onAcademicLevelChange()">
+            <option value="">Tous les niveaux</option>
+            <option *ngFor="let programme of academicLevels" [value]="programme.niveau">{{ programme.niveau }}</option>
+          </select>
+        </label>
+        <label>
+          <span>Année</span>
+          <select [(ngModel)]="academicYearFilter" name="feedYear">
+            <option value="">Toutes les années</option>
+            <option *ngFor="let annee of academicYearsAvailable" [value]="annee">{{ annee }}</option>
+          </select>
+        </label>
+        <label>
+          <span>Filière</span>
+          <select [(ngModel)]="academicFiliereFilter" name="feedFiliere">
+            <option value="">Toutes les filières</option>
+            <option *ngFor="let filiere of academicFilieresAvailable" [value]="filiere">{{ filiere }}</option>
+          </select>
+        </label>
+      </div>
+    </details>
+  </section>
+
+  <p *ngIf="!currentStudent && !profileLoading" class="profile-hint" role="status">
+    Choisissez un profil actif dans la barre supérieure pour publier, aimer, commenter ou suivre.
+  </p>
+  <p *ngIf="errorMessage" class="feed-message error" role="alert">{{ errorMessage }}</p>
+  <p *ngIf="successMessage" class="feed-message success" role="status">{{ successMessage }}</p>
+
+  <div class="feed-layout">
+    <div class="feed-main-column">
+      <!-- Le résumé compact s’ouvre pour révéler le formulaire complet de publication. -->
+      <section id="feed-composer" class="composer-card" aria-label="Créer une publication">
+        <details class="mobile-composer-panel">
+          <summary class="mobile-composer-summary" aria-label="Créer une publication">
+            <span class="mobile-composer-avatar">
+              <img
+                *ngIf="currentStudent && photoUrl(currentStudent); else mobileComposerInitials"
+                [src]="photoUrl(currentStudent!)"
+                alt=""
+                loading="lazy"
+              />
+              <ng-template #mobileComposerInitials>
+                <span>
+                  {{ currentStudent?.prenom?.charAt(0) || 'S' }}{{ currentStudent?.nom?.charAt(0) || '' }}
+                </span>
+              </ng-template>
+            </span>
+            <span class="mobile-composer-prompt">Quoi de neuf&nbsp;?</span>
+            <span class="mobile-composer-plus" aria-hidden="true">＋</span>
+          </summary>
+          <div class="mobile-composer-content">
+        <div class="composer-heading">
+          <span class="composer-icon">✎</span>
+          <div>
+            <p class="section-kicker">PARTAGER AVEC LE CAMPUS</p>
+            <h2 id="composer-title">
+              <span class="desktop-composer-title">Créer une publication</span>
+              <span class="mobile-composer-title">Quoi de neuf&nbsp;?</span>
+            </h2>
+          </div>
+        </div>
+        <p *ngIf="currentStudent" class="composer-author">
+          Publication comme <strong>{{ currentStudent.prenom }} {{ currentStudent.nom }}</strong>
+        </p>
+        <textarea
+          [(ngModel)]="draftContent"
+          name="publicationContent"
+          maxlength="1000"
+          placeholder="Qu’aimeriez-vous partager avec la communauté ?"
+          aria-label="Contenu de la publication"
+        ></textarea>
+        <div
+          class="emoji-picker reaction-picker composer-emoji-picker"
+          role="group"
+          aria-label="Ajouter un emoji au texte de la publication ou de la vidéo"
+        >
+          <span>Emojis</span>
+          <button
+            *ngFor="let emoji of commonEmojis"
+            type="button"
+            [attr.aria-label]="'Insérer ' + emoji"
+            (click)="appendEmoji('publication', emoji)"
+          >{{ emoji }}</button>
+        </div>
+        <details class="composer-options">
+          <summary>
+            <span class="composer-options-icon">＋</span>
+            Ajouter une image, une vidéo ou un hashtag
+          </summary>
+          <div class="composer-options-content">
+            <label class="image-url-field">
+              <span>Image (URL facultative)</span>
+              <input
+                [(ngModel)]="draftImageUrl"
+                name="publicationImageUrl"
+                type="url"
+                maxlength="255"
+                placeholder="https://..."
+              />
+            </label>
+            <div *ngIf="isHttpImageUrl(draftImageUrl)">
+              <img
+                class="publication-image"
+                [src]="draftImageUrl"
+                alt="Aperçu de l’image de la publication"
+              />
+              <button
+                type="button"
+                class="secondary-button small-button"
+                (click)="draftImageUrl = ''"
+              >
+                Retirer l’image
+              </button>
+            </div>
+
+            <div class="video-upload-field">
+              <span class="video-upload-label">Vidéo courte (facultative)</span>
+              <div class="video-upload-actions">
+                <input
+                  #videoFileInput
+                  hidden
+                  type="file"
+                  accept="video/mp4,video/webm,.mp4,.webm"
+                  aria-label="Choisir une vidéo à publier"
+                  aria-describedby="video-upload-help"
+                  (change)="selectVideo($event)"
+                />
+                <button
+                  class="secondary-button"
+                  type="button"
+                  (click)="videoFileInput.click()"
+                >Choisir une vidéo</button>
+                <small id="video-upload-help">MP4 ou WebM, 50 Mo maximum.</small>
+              </div>
+              <p *ngIf="videoErrorMessage" class="video-error" role="alert">
+                {{ videoErrorMessage }}
+              </p>
+              <div *ngIf="videoPreviewUrl" class="video-preview">
+                <video
+                  class="publication-video"
+                  [src]="videoPreviewUrl"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  aria-label="Aperçu de la vidéo à publier"
+                ></video>
+                <button
+                  type="button"
+                  class="secondary-button small-button"
+                  (click)="clearSelectedVideo()"
+                >Retirer la vidéo</button>
+              </div>
+            </div>
+
+            <div class="hashtag-picker">
+              <p class="section-kicker">HASHTAGS</p>
+              <div class="hashtag-list">
+                <button
+                  *ngFor="let hashtag of hashtags"
+                  type="button"
+                  class="hashtag-chip"
+                  [ngClass]="{ selected: selectedHashtagIds.includes(hashtag.id) }"
+                  [attr.aria-pressed]="selectedHashtagIds.includes(hashtag.id)"
+                  (click)="toggleHashtag(hashtag.id)"
+                >
+                  {{ hashtag.nom }}
+                </button>
+                <span *ngIf="!hashtags.length" class="muted-copy"
+                  >Aucun hashtag pour le moment.</span
+                >
+              </div>
+              <div class="new-hashtag-row">
+                <input
+                  [(ngModel)]="newHashtagName"
+                  name="newHashtagName"
+                  maxlength="50"
+                  placeholder="Nouveau hashtag"
+                  aria-label="Nouveau hashtag"
+                />
+                <button
+                  class="secondary-button"
+                  type="button"
+                  [disabled]="submittingHashtag"
+                  (click)="createHashtag()"
+                >
+                  {{ submittingHashtag ? 'Création...' : 'Créer le hashtag' }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="composer-footer">
+          <span>{{ draftContent.length }}/1000 caractères</span>
+          <button
+            class="primary-button"
+            type="button"
+            [disabled]="submittingPublication"
+            [attr.title]="
+              !currentStudent
+                ? 'Choisissez un profil actif pour publier.'
+                : !draftContent.trim()
+                  ? 'Saisissez un texte pour publier.'
+                  : null
+            "
+            (click)="createPublication()"
+          >
+            {{ submittingPublication ? 'Publication...' : '✍️ Publier' }}
+          </button>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <p *ngIf="loading" class="feed-state" role="status">Chargement du fil...</p>
+      <!-- Les cartes regroupent le contenu, les réactions et les commentaires de chaque post. -->
+      <section
+        *ngIf="!loading && filteredPublications.length"
+        class="publication-list"
+        aria-label="Publications récentes"
+      >
+        <article *ngFor="let publication of filteredPublications" class="publication-card">
+          <header class="publication-header">
+            <img
+              *ngIf="photoUrl(publication.auteur); else authorInitials"
+              class="author-avatar"
+              [src]="photoUrl(publication.auteur)"
+              [alt]="
+                'Photo de profil de ' + publication.auteur.prenom + ' ' + publication.auteur.nom
+              "
+              loading="lazy"
+            />
+            <ng-template #authorInitials>
+              <div class="author-avatar">
+                {{ publication.auteur.prenom.charAt(0) }}{{ publication.auteur.nom.charAt(0) }}
+              </div>
+            </ng-template>
+            <div class="author-details">
+              <strong>{{ publication.auteur.prenom }} {{ publication.auteur.nom }}</strong>
+              <time [attr.datetime]="publication.datePublication">
+                Publié le {{ publication.datePublication | date: "d MMMM y 'à' HH:mm" }}
+              </time>
+              <small *ngIf="publication.auteur.filiere" class="academic-meta">
+                {{ publication.auteur.filiere }}<span *ngIf="publication.auteur.annee"> · {{ publication.auteur.annee }}</span>
+              </small>
+            </div>
+            <details *ngIf="isAuthor(publication.auteur)" class="publication-actions">
+              <summary aria-label="Afficher les actions de la publication" title="Actions">
+                <span aria-hidden="true">⋯</span>
+              </summary>
+              <div class="publication-action-menu">
+                <button
+                  type="button"
+                  aria-label="Modifier la publication"
+                  (click)="startEditPublication(publication)"
+                >
+                  Modifier
+                </button>
+                <button
+                  type="button"
+                  aria-label="Supprimer la publication"
+                  (click)="deletePublication(publication)"
+                >
+                  Supprimer
+                </button>
+              </div>
+            </details>
+          </header>
+
+          <div
+            *ngIf="editingPublicationId === publication.id; else publicationContent"
+            class="edit-content"
+          >
+            <textarea
+              [(ngModel)]="publicationEditDraft"
+              [name]="'edit-publication-' + publication.id"
+              maxlength="1000"
+            ></textarea>
+            <div
+              class="emoji-picker reaction-picker"
+              role="group"
+              aria-label="Insérer un emoji dans la publication"
+            >
+              <span>Ajouter un emoji</span>
+              <button
+                *ngFor="let emoji of commonEmojis"
+                type="button"
+                [attr.aria-label]="'Insérer ' + emoji"
+                (click)="appendEmoji('publication-edit', emoji)"
+              >
+                {{ emoji }}
+              </button>
+            </div>
+            <div *ngIf="publicationVideoEditDraft" class="video-preview">
+              <video
+                class="publication-video"
+                [src]="publicationVideoEditDraft"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="Aperçu de la vidéo de la publication"
+              ></video>
+              <button
+                type="button"
+                class="secondary-button small-button"
+                (click)="publicationVideoEditDraft = ''"
+              >Retirer la vidéo</button>
+            </div>
+            <label class="image-url-field">
+              <span>Image (URL facultative)</span>
+              <input
+                [(ngModel)]="publicationImageEditDraft"
+                [name]="'edit-publication-image-' + publication.id"
+                type="url"
+                maxlength="255"
+                placeholder="https://..."
+              />
+            </label>
+            <div *ngIf="isHttpImageUrl(publicationImageEditDraft)">
+              <img
+                class="publication-image"
+                [src]="publicationImageEditDraft"
+                alt="Aperçu de l’image modifiée"
+              />
+              <button
+                type="button"
+                class="secondary-button small-button"
+                (click)="publicationImageEditDraft = ''"
+              >
+                Retirer l’image
+              </button>
+            </div>
+            <div class="edit-hashtags">
+              <span class="section-kicker">HASHTAGS</span>
+              <div class="hashtag-list">
+                <button
+                  *ngFor="let hashtag of hashtags"
+                  type="button"
+                  class="hashtag-chip"
+                  [ngClass]="{ selected: publicationEditHashtagIds.includes(hashtag.id) }"
+                  [attr.aria-pressed]="publicationEditHashtagIds.includes(hashtag.id)"
+                  (click)="togglePublicationHashtag(hashtag.id)"
+                >
+                  {{ hashtag.nom }}
+                </button>
+                <span *ngIf="!hashtags.length" class="muted-copy">Aucun hashtag disponible.</span>
+              </div>
+            </div>
+            <div class="inline-actions">
+              <button
+                type="button"
+                class="primary-button small-button"
+                (click)="savePublication(publication)"
+              >
+                Enregistrer
+              </button>
+              <button
+                type="button"
+                class="secondary-button small-button"
+                (click)="cancelEditPublication()"
+              >
+                Annuler
+              </button>
+            </div>
+          </div>
+          <ng-template #publicationContent>
+            <p class="publication-content">{{ publication.contenu }}</p>
+            <video
+              *ngIf="publication.videoUrl"
+              class="publication-video"
+              [src]="publication.videoUrl"
+              controls
+              playsinline
+              preload="metadata"
+              loop
+              [attr.aria-label]="'Vidéo publiée par ' + publication.auteur.prenom"
+            ></video>
+            <img
+              *ngIf="publication.imageUrl"
+              class="publication-image"
+              [src]="publication.imageUrl"
+              alt="Image de la publication"
+              loading="lazy"
+            />
+          </ng-template>
+
+          <div *ngIf="publication.hashtags.length" class="post-hashtags">
+            <span *ngFor="let hashtag of publication.hashtags">{{ hashtag.nom }}</span>
+          </div>
+
+          <div class="publication-footer">
+            <div
+              class="reaction-picker"
+              role="group"
+              [attr.aria-label]="'Réagir à la publication de ' + publication.auteur.prenom"
+            >
+              <button
+                *ngFor="let reaction of reactionOptions"
+                type="button"
+                [ngClass]="{ selected: reactionFor(publication.id) === reaction.type }"
+                [disabled]="!currentStudent || pendingPublicationIds.has(publication.id)"
+                [attr.aria-pressed]="reactionFor(publication.id) === reaction.type"
+                [attr.aria-label]="
+                  (reactionFor(publication.id) === reaction.type ? 'Retirer ' : 'Ajouter ') +
+                  reaction.label +
+                  ', ' +
+                  reactionsFor(publication.id, reaction.type) +
+                  ' réaction(s)'
+                "
+                [attr.title]="
+                  !currentStudent
+                    ? 'Choisissez un profil actif pour réagir.'
+                    : reactionFor(publication.id) === reaction.type
+                      ? 'Cliquer pour retirer votre réaction.'
+                      : reaction.label
+                "
+                (click)="toggleReaction(publication, reaction.type)"
+              >
+                <span aria-hidden="true">{{ reaction.emoji }}</span>
+                <span>{{ reactionsFor(publication.id, reaction.type) }}</span>
+              </button>
+            </div>
+            <span
+              >{{ commentsFor(publication.id).length }} commentaire{{
+                commentsFor(publication.id).length === 1 ? '' : 's'
+              }}</span
+            >
+          </div>
+
+          <section
+            class="comments-section"
+            [attr.aria-label]="'Commentaires de ' + publication.auteur.prenom"
+          >
+            <article *ngFor="let comment of commentsFor(publication.id)" class="comment-row">
+              <img
+                *ngIf="photoUrl(comment.auteur); else commentInitial"
+                class="comment-avatar"
+                [src]="photoUrl(comment.auteur)"
+                [alt]="'Photo de profil de ' + comment.auteur.prenom + ' ' + comment.auteur.nom"
+                loading="lazy"
+              />
+              <ng-template #commentInitial
+                ><div class="comment-avatar">
+                  {{ comment.auteur.prenom.charAt(0) }}
+                </div></ng-template
+              >
+              <div class="comment-body">
+                <div class="comment-heading">
+                  <strong>{{ comment.auteur.prenom }} {{ comment.auteur.nom }}</strong>
+                  <time [attr.datetime]="comment.dateCommentaire">
+                    Commenté le {{ comment.dateCommentaire | date: "d MMMM y 'à' HH:mm" }}
+                  </time>
+                  <small *ngIf="comment.auteur.filiere" class="academic-meta">
+                    {{ comment.auteur.filiere }}<span *ngIf="comment.auteur.annee"> · {{ comment.auteur.annee }}</span>
+                  </small>
+                </div>
+                <div
+                  *ngIf="editingCommentId === comment.id; else commentContent"
+                  class="edit-content"
+                >
+                  <input
+                    [(ngModel)]="commentEditDraft"
+                    [name]="'edit-comment-' + comment.id"
+                    maxlength="500"
+                  />
+                  <div
+                    class="emoji-picker reaction-picker"
+                    role="group"
+                    aria-label="Insérer un emoji dans le commentaire"
+                  >
+                    <span>Ajouter un emoji</span>
+                    <button
+                      *ngFor="let emoji of commonEmojis"
+                      type="button"
+                      [attr.aria-label]="'Insérer ' + emoji"
+                      (click)="appendEmoji('comment-edit', emoji)"
+                    >
+                      {{ emoji }}
+                    </button>
+                  </div>
+                  <label class="image-url-field">
+                    <span>Image du commentaire (URL facultative)</span>
+                    <input
+                      [(ngModel)]="commentEditImageDraft"
+                      [name]="'edit-comment-image-' + comment.id"
+                      type="url"
+                      maxlength="255"
+                      placeholder="https://..."
+                    />
+                  </label>
+                  <div *ngIf="isHttpImageUrl(commentEditImageDraft)">
+                    <img
+                      class="publication-image"
+                      [src]="commentEditImageDraft"
+                      alt="Aperçu de l’image du commentaire"
+                    />
+                    <button
+                      type="button"
+                      class="secondary-button small-button"
+                      (click)="commentEditImageDraft = ''"
+                    >
+                      Retirer l’image
+                    </button>
+                  </div>
+                  <div class="inline-actions">
+                    <button
+                      type="button"
+                      class="primary-button small-button"
+                      (click)="saveComment(comment)"
+                    >
+                      Enregistrer
+                    </button>
+                    <button
+                      type="button"
+                      class="secondary-button small-button"
+                      (click)="cancelEditComment()"
+                    >
+                      Annuler
+                    </button>
+                  </div>
+                </div>
+                <ng-template #commentContent>
+                  <p>{{ comment.contenu }}</p>
+                  <img
+                    *ngIf="comment.imageUrl"
+                    class="publication-image"
+                    [src]="comment.imageUrl"
+                    alt="Image du commentaire"
+                    loading="lazy"
+                  />
+                </ng-template>
+              </div>
+              <div *ngIf="isAuthor(comment.auteur)" class="comment-actions">
+                <button
+                  type="button"
+                  aria-label="Modifier le commentaire"
+                  (click)="startEditComment(comment)"
+                >
+                  Modifier
+                </button>
+                <button
+                  type="button"
+                  aria-label="Supprimer le commentaire"
+                  (click)="deleteComment(comment)"
+                >
+                  Supprimer
+                </button>
+              </div>
+            </article>
+
+            <p
+              *ngIf="!currentStudent"
+              class="muted-copy"
+              [id]="'comment-profile-hint-' + publication.id"
+            >
+              Sélectionnez un profil actif pour envoyer votre commentaire.
+            </p>
+            <form class="comment-form" (ngSubmit)="createComment(publication)">
+              <div class="comment-composer-fields">
+                <input
+                  [(ngModel)]="commentDrafts[publication.id]"
+                  [name]="'comment-' + publication.id"
+                  maxlength="500"
+                  placeholder="💬 Écrire un commentaire..."
+                  [disabled]="pendingCommentIds.has(publication.id)"
+                  [attr.aria-describedby]="
+                    !currentStudent ? 'comment-profile-hint-' + publication.id : null
+                  "
+                  [attr.aria-label]="'Commenter la publication de ' + publication.auteur.prenom"
+                />
+                <div
+                  class="emoji-picker reaction-picker"
+                  role="group"
+                  aria-label="Ajouter un emoji au commentaire"
+                >
+                  <span>Emojis</span>
+                  <button
+                    *ngFor="let emoji of commonEmojis"
+                    type="button"
+                    [attr.aria-label]="'Insérer ' + emoji"
+                    [disabled]="pendingCommentIds.has(publication.id)"
+                    (click)="appendEmoji('comment', emoji, publication.id)"
+                  >{{ emoji }}</button>
+                </div>
+              </div>
+              <button
+                type="submit"
+                [disabled]="pendingCommentIds.has(publication.id)"
+                [attr.title]="
+                  !currentStudent
+                    ? 'Choisissez un profil actif pour envoyer votre commentaire.'
+                    : null
+                "
+              >
+                📨 Envoyer
+              </button>
+            </form>
+            <label class="image-url-field">
+              <span>Image du commentaire (URL facultative)</span>
+              <input
+                [(ngModel)]="commentImageDrafts[publication.id]"
+                [name]="'comment-image-' + publication.id"
+                type="url"
+                maxlength="255"
+                placeholder="https://..."
+                [disabled]="pendingCommentIds.has(publication.id)"
+              />
+            </label>
+            <div *ngIf="isHttpImageUrl(commentImageDrafts[publication.id] ?? '')">
+              <img
+                class="publication-image"
+                [src]="commentImageDrafts[publication.id]"
+                alt="Aperçu de l’image du commentaire"
+              />
+              <button
+                type="button"
+                class="secondary-button small-button"
+                (click)="commentImageDrafts[publication.id] = ''"
+              >
+                Retirer l’image
+              </button>
+            </div>
+          </section>
+        </article>
+      </section>
+
+      <p *ngIf="!loading && !filteredPublications.length" class="feed-state">
+        {{ feedSearchQuery || academicLevelFilter || academicYearFilter || academicFiliereFilter
+          ? 'Aucun résultat. Modifiez la recherche ou les filtres.'
+          : 'Aucune publication pour le moment. Lancez la conversation !' }}
+      </p>
+    </div>
+
+    <!-- Gestion des hashtags associés au fil. -->
+    <aside class="feed-sidebar" aria-label="Outils et hashtags du campus">
+      <section class="hashtag-management" aria-labelledby="hashtag-management-title">
+        <div>
+          <p class="section-kicker">GESTION DES MOTS-CLÉS</p>
+          <h2 id="hashtag-management-title">Hashtags disponibles</h2>
+        </div>
+        <div class="hashtag-list">
+          <span *ngFor="let hashtag of hashtags" class="managed-hashtag">
+            <ng-container *ngIf="editingHashtagId !== hashtag.id; else hashtagEditor">
+              {{ hashtag.nom }}
+              <button
+                type="button"
+                [attr.aria-label]="'Modifier ' + hashtag.nom"
+                (click)="startEditHashtag(hashtag)"
+              >
+                Modifier
+              </button>
+              <button
+                type="button"
+                [attr.aria-label]="'Supprimer ' + hashtag.nom"
+                (click)="deleteHashtag(hashtag)"
+              >
+                Supprimer
+              </button>
+            </ng-container>
+            <ng-template #hashtagEditor>
+              <input
+                [(ngModel)]="hashtagEditDraft"
+                [name]="'edit-hashtag-' + hashtag.id"
+                maxlength="50"
+              />
+              <button
+                type="button"
+                [attr.aria-label]="'Enregistrer ' + hashtag.nom"
+                (click)="saveHashtag(hashtag)"
+              >
+                ✓
+              </button>
+              <button
+                type="button"
+                aria-label="Annuler la modification du hashtag"
+                (click)="cancelEditHashtag()"
+              >
+                ×
+              </button>
+            </ng-template>
+          </span>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>

@@ -1,0 +1,442 @@
+/* Mise en page du calendrier annuel, de ses semestres et du formulaire d’événement. */
+.agenda-page {
+  margin: 0 auto;
+  max-width: none;
+  width: 100%;
+}
+
+.agenda-heading {
+  align-items: flex-end;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.agenda-kicker {
+  align-items: center;
+  color: #147d9b;
+  display: flex;
+  font-size: 11px;
+  font-weight: 800;
+  gap: 9px;
+  letter-spacing: 1.15px;
+  margin: 0 0 9px;
+}
+
+.agenda-kicker span {
+  background: var(--studiva-gradient);
+  border-radius: 50%;
+  height: 7px;
+  width: 7px;
+}
+
+.agenda-heading h1 {
+  color: #24233e;
+  font-size: clamp(29px, 3vw, 36px);
+  letter-spacing: -0.9px;
+  margin: 0;
+}
+
+.agenda-intro {
+  color: #76768c;
+  font-size: 14px;
+  margin: 9px 0 0;
+}
+
+.school-year {
+  background: var(--studiva-surface);
+  border: 1px solid #e8e6ef;
+  border-radius: 11px;
+  display: grid;
+  gap: 5px;
+  padding: 11px 15px;
+}
+
+.school-year span {
+  color: #88879a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.school-year strong {
+  color: #174b68;
+  font-size: 17px;
+}
+
+.sample-notice {
+  align-items: center;
+  background: var(--studiva-gradient-soft);
+  border: 1px solid #c5e0e8;
+  border-radius: 11px;
+  color: #355d70;
+  display: flex;
+  gap: 11px;
+  margin-bottom: 18px;
+  padding: 12px 15px;
+}
+
+.notice-icon {
+  align-items: center;
+  background: #c9e8ed;
+  border-radius: 50%;
+  color: #147d9b;
+  display: inline-flex;
+  flex: 0 0 22px;
+  font-size: 13px;
+  font-weight: 800;
+  height: 22px;
+  justify-content: center;
+}
+
+.sample-notice p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.sample-notice strong {
+  color: #12637e;
+}
+
+.annual-dates {
+  display: grid;
+  gap: 13px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 22px;
+}
+
+.annual-date {
+  align-items: flex-start;
+  background: var(--studiva-surface);
+  border: 1px solid #eae8f0;
+  border-radius: 13px;
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+}
+
+.date-marker {
+  background: linear-gradient(180deg, #123858, #116b96 55%, #20b5c2);
+  border-radius: 5px;
+  flex: 0 0 4px;
+  height: 42px;
+}
+
+.annual-date.blue .date-marker {
+  background: linear-gradient(180deg, #145a82, #1290ac);
+}
+
+.annual-date.peach .date-marker {
+  background: linear-gradient(180deg, #197b97, #36b9be);
+}
+
+.date-kind {
+  color: #828196;
+  display: block;
+  font-size: 10px;
+  margin: 0 0 4px;
+}
+
+.annual-date h2 {
+  color: #302f48;
+  font-size: 14px;
+  margin: 0;
+}
+
+.annual-date p {
+  color: #6c6b81;
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.semester-list {
+  display: grid;
+  gap: 18px;
+}
+
+.semester-card {
+  background: var(--studiva-surface);
+  border: 1px solid #e9e7f0;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.semester-heading {
+  align-items: center;
+  border-bottom: 1px solid #eeedf3;
+  display: flex;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.semester-number {
+  align-items: center;
+  background: linear-gradient(145deg, #d8ebf1, #cce9ee);
+  border-radius: 10px;
+  color: #14758f;
+  display: inline-flex;
+  flex: 0 0 44px;
+  font-size: 14px;
+  font-weight: 800;
+  height: 44px;
+  justify-content: center;
+}
+
+.semester-heading p {
+  color: #817fa0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  margin: 0 0 3px;
+}
+
+.semester-heading h2 {
+  color: #2a2943;
+  font-size: 18px;
+  margin: 0;
+}
+
+.semester-heading div:nth-child(2) > span {
+  color: #8a899a;
+  display: block;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.semester-count {
+  background: #f7f6fb;
+  border-radius: 20px;
+  color: #77768c;
+  font-size: 10px;
+  margin-left: auto;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+
+.add-event-button,
+.event-actions button,
+.editor-save,
+.editor-cancel {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 38px;
+  padding: 7px 12px;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.add-event-button,
+.editor-save {
+  background: var(--studiva-gradient);
+  box-shadow: 0 5px 13px rgba(49, 39, 101, 0.16);
+  color: #fff;
+}
+
+.add-event-button:hover,
+.editor-save:hover {
+  transform: translateY(-1px);
+}
+
+.add-event-button:disabled,
+.event-actions button:disabled,
+.editor-save:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.event-grid {
+  display: grid;
+  gap: 13px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 14px;
+}
+
+.event-card {
+  border: 1px solid #edecf2;
+  border-radius: 11px;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  min-height: 120px;
+  overflow: hidden;
+}
+
+.event-photo {
+  min-height: 120px;
+  overflow: hidden;
+  position: relative;
+}
+
+.event-photo img {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  transition: transform 180ms ease;
+  width: 100%;
+}
+
+.event-card:hover .event-photo img {
+  transform: scale(1.04);
+}
+
+.event-type {
+  background: rgba(26, 27, 49, 0.86);
+  border-radius: 20px;
+  bottom: 8px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  left: 8px;
+  padding: 5px 8px;
+  position: absolute;
+}
+
+.event-copy {
+  align-self: center;
+  min-width: 0;
+  padding: 12px;
+}
+
+.event-date {
+  color: #147d9b;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 6px;
+}
+
+.event-copy h3 {
+  color: #302f48;
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.event-description {
+  color: #858498;
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 5px 0 0;
+}
+
+.event-time {
+  color: #51449a;
+  font-size: 12px;
+  font-weight: 700;
+  margin: -2px 0 5px;
+}
+
+.event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.event-actions button,
+.editor-cancel {
+  background: #f5f2ff;
+  border-color: #e1dcf3;
+  color: #51449a;
+}
+
+.event-actions button:hover,
+.editor-cancel:hover {
+  background: #ece7ff;
+  border-color: #cfc5f1;
+}
+
+.event-actions .delete-event-button {
+  background: #fff4f2;
+  border-color: #f2d8d3;
+  color: #a74b43;
+}
+
+.event-actions .delete-event-button:hover {
+  background: #ffe9e5;
+  border-color: #e9bdb5;
+}
+
+.empty-semester {
+  color: #77728d;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 18px;
+  text-align: center;
+}
+
+.agenda-feedback {
+  border-radius: 11px;
+  margin: 0 0 14px;
+  padding: 11px 14px;
+}
+
+.agenda-feedback.error {
+  background: #fff0ef;
+  color: #a53d39;
+}
+
+.agenda-feedback.success {
+  background: #eaf8f0;
+  color: #27794b;
+}
+
+@media (min-width: 1450px) {
+  .event-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  /* Réduit les colonnes d’événements pour garder les cartes lisibles sur tablette. */
+  .event-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Empile les cartes et leurs commandes sur écran étroit. */
+  .agenda-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .annual-dates {
+    grid-template-columns: 1fr;
+  }
+
+  .event-card {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+
+  .semester-heading {
+    flex-wrap: wrap;
+  }
+
+  .semester-count {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .event-card {
+    grid-template-columns: 1fr;
+  }
+
+  .event-photo {
+    min-height: 140px;
+  }
+
+  .semester-count {
+    display: none;
+  }
+}

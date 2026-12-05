@@ -1,0 +1,188 @@
+/* Carte de répertoire avec portrait, informations académiques et actions de profil. */
+:host {
+  display: block;
+  height: 100%;
+}
+
+.student-card {
+  background: var(--studiva-surface);
+  border: 1px solid #cbd8e9;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  padding: 19px;
+  position: relative;
+  transition: border-color 170ms ease, box-shadow 170ms ease, transform 170ms ease;
+  width: 100%;
+}
+
+.student-card:hover {
+  border-color: #99cbd8;
+  box-shadow: 0 15px 34px rgba(45, 70, 125, 0.15);
+  transform: translateY(-2px);
+}
+
+.student-card::before {
+  background: var(--studiva-gradient);
+  content: "";
+  height: 3px;
+  left: 0;
+  opacity: 0.35;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition: opacity 170ms ease;
+}
+
+.student-card:hover::before {
+  opacity: 1;
+}
+
+.card-top {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.avatar {
+  align-items: center;
+  background: linear-gradient(145deg, #d7eaf0, #cbe7ed);
+  border: 1px solid #c3dce5;
+  border-radius: 17px;
+  color: #126d8b;
+  display: inline-flex;
+  font-size: 16px;
+  font-weight: 800;
+  height: 52px;
+  justify-content: center;
+  object-fit: cover;
+  width: 52px;
+}
+
+.member-label {
+  align-items: center;
+  background: var(--studiva-gradient-soft);
+  border-radius: 20px;
+  color: #176f8d;
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 700;
+  gap: 7px;
+  margin-left: auto;
+  padding: 7px 10px;
+}
+
+.member-label span {
+  background: #1694a9;
+  box-shadow: none;
+  height: 5px;
+  width: 5px;
+}
+
+.student-info h2 {
+  color: #24304a;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  margin: 17px 0 6px;
+}
+
+.student-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-email {
+  color: #61708a;
+  font-size: 14px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.student-academics {
+  color: #176f8d;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 8px 0 0;
+}
+
+.student-date {
+  color: #6f7d95;
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+
+.card-actions {
+  align-items: center;
+  border-top: 1px solid #d4deed;
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 13px;
+}
+
+.profile-link {
+  color: #147b98;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.profile-link span {
+  display: inline-block;
+  font-size: 14px;
+  margin-left: 3px;
+  transition: transform 150ms ease;
+}
+
+.profile-link:hover span {
+  transform: translate(2px, -2px);
+}
+
+.action-group {
+  align-items: center;
+  display: flex;
+  gap: 7px;
+}
+
+.edit-link,
+.delete-link {
+  align-items: center;
+  background: var(--studiva-surface-blue);
+  border: 1px solid #cbd8e9;
+  border-radius: 8px;
+  color: #6f6e82;
+  display: inline-flex;
+  height: 29px;
+  justify-content: center;
+  text-decoration: none;
+  width: 29px;
+}
+
+.delete-link {
+  cursor: pointer;
+}
+
+.delete-link svg {
+  fill: none;
+  height: 14px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  width: 14px;
+}
+
+.delete-link:hover {
+  background: #d8eaf0;
+  border-color: #b8d7e1;
+  color: #126985;
+}
+
+.edit-link:hover {
+  background: #d5e9f0;
+  border-color: #b7d8e2;
+  color: #126985;
+}

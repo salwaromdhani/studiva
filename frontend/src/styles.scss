@@ -1,0 +1,3108 @@
+/* Variables de thème et styles partagés utilisés par les différentes pages Angular. */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --studiva-ink: #211b45;
+  --studiva-muted: #6d6985;
+  --studiva-violet: #7058d5;
+  --studiva-blue: #4b70e8;
+  --studiva-teal: #37b9a7;
+  --studiva-gradient: linear-gradient(115deg, #30245f 0%, #6754d4 58%, #35b8a7 100%);
+  --studiva-gradient-soft: linear-gradient(110deg, #f0edff 0%, #e8f8f4 100%);
+  --studiva-surface: #ffffff;
+  --studiva-surface-blue: #f3f1fb;
+  --studiva-canvas: #f6f5fb;
+  --studiva-lilac: #eeeaff;
+  --studiva-mint: #e5f7f2;
+  --studiva-gold: #f3bd61;
+}
+
+html {
+  background: #d2e7f0;
+  color: var(--studiva-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(8, 137, 176, 0.42);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #a9e3e7;
+  color: #12324b;
+}
+
+.brand-logo {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 11px;
+  flex: 0 0 46px;
+  height: 46px;
+  object-fit: cover;
+  width: 46px;
+}
+
+.topbar-logo {
+  border: 1px solid #d5deed;
+  border-radius: 50%;
+  display: none;
+  height: 36px;
+  object-fit: cover;
+  width: 36px;
+}
+
+.campus-stories {
+  margin-top: 32px;
+}
+
+.stories-heading {
+  align-items: flex-end;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.stories-heading h2 {
+  color: #25243f;
+  font-size: 21px;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.stories-heading > span {
+  color: #8a899e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.stories-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.story-card {
+  border: 1px solid #dce4f1;
+  border-radius: 13px;
+  height: 190px;
+  overflow: hidden;
+  position: relative;
+}
+
+.story-card::after {
+  background: linear-gradient(180deg, rgba(20, 24, 55, 0.08) 8%, rgba(20, 24, 55, 0.82) 100%);
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.story-card img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 250ms ease;
+  width: 100%;
+}
+
+.story-card:hover img {
+  transform: scale(1.04);
+}
+
+.story-caption {
+  bottom: 15px;
+  color: #fff;
+  left: 16px;
+  position: absolute;
+  right: 16px;
+  z-index: 1;
+}
+
+.story-caption span {
+  color: #b9edf0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.story-caption h3 {
+  font-size: 15px;
+  line-height: 1.3;
+  margin: 5px 0 0;
+}
+
+@media (max-width: 700px) {
+  .stories-heading > span {
+    display: none;
+  }
+
+  .stories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-card {
+    height: 210px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Ajustements globaux de densité mobile; la variante du fil est définie plus bas. */
+  .topbar-logo {
+    display: block;
+  }
+
+  .topbar-avatar {
+    display: none;
+  }
+}
+
+.feed-page .composer-card,
+.feed-page .hashtag-management,
+.feed-page .publication-card,
+.messages-page .login-card,
+.messages-page .messenger-card,
+.agenda-page .annual-date,
+.agenda-page .semester-card,
+app-student-card .student-card,
+.page-content .form-page,
+.page-content .profile-card {
+  border-color: #c9dfe9;
+  box-shadow: 0 14px 32px rgba(20, 67, 94, 0.09);
+}
+
+.feed-page .composer-card,
+.feed-page .publication-card {
+  border-radius: 21px;
+}
+
+.feed-page .composer-card {
+  padding: 28px;
+}
+
+.feed-page .composer-heading h2,
+.feed-page .hashtag-management h2 {
+  font-size: 21px;
+}
+
+.feed-page .composer-author,
+.feed-page .feed-heading > div > p:last-child {
+  font-size: 15px;
+}
+
+.feed-page .composer-card textarea,
+.feed-page .edit-content textarea {
+  border-radius: 14px;
+  font-size: 16px;
+  min-height: 140px;
+  padding: 15px 16px;
+}
+
+.feed-page .image-url-field input,
+.feed-page .new-hashtag-row input,
+.feed-page .comment-form input {
+  border-radius: 13px;
+  font-size: 15px;
+  min-height: 50px;
+  padding: 11px 15px;
+}
+
+.feed-page .hashtag-chip,
+.feed-page .managed-hashtag {
+  font-size: 13px;
+  padding: 9px 13px;
+}
+
+.feed-page .managed-hashtag button,
+.feed-page .publication-actions button,
+.feed-page .comment-actions button {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 5px 8px;
+}
+
+.feed-page .primary-button,
+.feed-page .secondary-button,
+.messages-page .primary-button,
+.messages-page .secondary-button,
+.page-heading .primary-button,
+.form-page .primary-button,
+.form-page .secondary-button,
+.profile-card .primary-button,
+.profile-card .secondary-button {
+  border-radius: 12px;
+  font-size: 14px;
+  min-height: 48px;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+.feed-page .small-button {
+  min-height: 40px;
+}
+
+.feed-page .publication-card {
+  padding: 24px 26px 0;
+}
+
+.feed-page .author-avatar {
+  flex-basis: 48px;
+  height: 48px;
+}
+
+.feed-page .author-details strong {
+  font-size: 16px;
+}
+
+.feed-page .author-details time,
+.feed-page .comment-heading time {
+  font-size: 12px;
+}
+
+.feed-page .publication-content {
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 20px 0;
+}
+
+.feed-page .publication-footer {
+  font-size: 13px;
+  gap: 12px;
+  padding: 13px 0;
+}
+
+.feed-page .reaction-picker button {
+  border-radius: 22px;
+  font-size: 15px;
+  min-height: 44px;
+  min-width: 48px;
+  padding: 7px 12px;
+}
+
+.feed-page .comment-form {
+  gap: 12px;
+  padding-top: 15px;
+}
+
+.feed-page .comment-form button {
+  font-size: 14px;
+  min-height: 48px;
+  padding: 0 10px;
+}
+
+.feed-page .comment-body > p,
+.feed-page .comment-body ng-template + p {
+  font-size: 14px;
+}
+
+.messages-page .login-card {
+  border-radius: 22px;
+  max-width: 620px;
+  padding: 28px;
+}
+
+.messages-page .login-form input,
+.messages-page .conversation-header select,
+.messages-page .message-bubble textarea,
+.messages-page .message-composer textarea {
+  border-radius: 13px;
+  font-size: 15px;
+  padding: 13px 15px;
+}
+
+.messages-page .login-form input,
+.messages-page .conversation-header select {
+  min-height: 50px;
+}
+
+.messages-page .messenger-card {
+  border-radius: 21px;
+  min-height: min(70vh, 560px);
+}
+
+.messages-page .message-list {
+  gap: 14px;
+  padding: 22px;
+}
+
+.messages-page .message-bubble {
+  padding: 14px 16px;
+}
+
+.messages-page .message-content {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.messages-page .message-meta {
+  font-size: 12px;
+}
+
+.messages-page .message-composer textarea {
+  min-height: 100px;
+}
+
+.messages-page .emoji-picker button {
+  font-size: 16px;
+  min-height: 40px;
+  min-width: 42px;
+}
+
+.agenda-page .annual-date {
+  border-radius: 17px;
+  min-height: 116px;
+  padding: 20px;
+}
+
+.agenda-page .annual-date h2,
+.agenda-page .event-copy h3 {
+  font-size: 16px;
+}
+
+.agenda-page .date-kind,
+.agenda-page .annual-date p,
+.agenda-page .event-date {
+  font-size: 13px;
+}
+
+.agenda-page .semester-card {
+  border-radius: 20px;
+}
+
+.agenda-page .event-card {
+  border-color: #d3e5ed;
+  border-radius: 15px;
+  min-height: 148px;
+}
+
+.agenda-page .event-photo {
+  min-height: 148px;
+}
+
+.agenda-page .event-copy {
+  padding: 16px;
+}
+
+.agenda-page .event-description {
+  font-size: 12px;
+}
+
+app-student-card .student-card {
+  border-radius: 19px;
+  padding: 23px;
+}
+
+.student-card .avatar {
+  height: 60px;
+  width: 60px;
+}
+
+.student-card .student-email {
+  font-size: 15px;
+}
+
+.student-card .student-date {
+  color: #536e81;
+  font-size: 13px;
+}
+
+.student-card .profile-link {
+  font-size: 14px;
+}
+
+.student-card .edit-link,
+.student-card .delete-link {
+  height: 38px;
+  width: 38px;
+}
+
+.page-content .search-box {
+  border-radius: 13px;
+  height: 50px;
+}
+
+.page-content .search-box input,
+.form-page input {
+  font-size: 15px;
+}
+
+.page-content .form-page {
+  border-radius: 22px;
+  padding: 36px 40px 40px;
+}
+
+.form-page label {
+  font-size: 14px;
+}
+
+.form-page input {
+  border-radius: 12px;
+  height: 54px;
+  padding: 0 15px;
+}
+
+.page-content .profile-card {
+  border-radius: 22px;
+}
+
+.page-content .profile-card .profile-main {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+.profile-details {
+  gap: 20px;
+}
+
+.detail-item strong,
+.detail-item a {
+  font-size: 15px;
+}
+
+@media (max-width: 700px) {
+  .feed-page .composer-card,
+  .feed-page .publication-card {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .messages-page .login-card {
+    padding: 27px 22px;
+  }
+
+  .agenda-page .event-card {
+    min-height: 140px;
+  }
+
+  .agenda-page .event-photo {
+    min-height: 140px;
+  }
+
+  .page-content .form-page {
+    padding: 28px 22px;
+  }
+
+  .page-content .profile-card .profile-main {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Variante sombre propre au fil; les autres pages gardent leur apparence habituelle. */
+  .feed-page .composer-card,
+  .feed-page .publication-card {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .feed-page .composer-card {
+    padding-top: 23px;
+    padding-bottom: 23px;
+  }
+
+  .feed-page .publication-content {
+    font-size: 16px;
+  }
+
+  .feed-page .comment-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .feed-page .comment-form button {
+    align-self: flex-end;
+  }
+
+  .feed-page .reaction-picker button {
+    min-width: 45px;
+  }
+
+  .messages-page .messenger-card {
+    min-height: min(70vh, 560px);
+  }
+
+  .agenda-page .event-card {
+    grid-template-columns: 118px minmax(0, 1fr);
+  }
+
+  .agenda-page .event-copy {
+    padding: 13px;
+  }
+
+  .page-content .form-page {
+    padding: 24px 18px;
+  }
+}
+
+.page-content p:not(.feed-kicker):not(.section-kicker):not(.messages-kicker):not(.agenda-kicker):not(.eyebrow) {
+  font-size: max(17px, 1em);
+}
+
+.page-content .feed-kicker,
+.page-content .section-kicker,
+.page-content .messages-kicker,
+.page-content .agenda-kicker,
+.page-content .eyebrow {
+  font-size: max(13px, 1em);
+}
+
+.page-content label,
+.page-content button,
+.page-content time,
+.page-content small {
+  font-size: max(15px, 1em);
+}
+
+.page-content input,
+.page-content textarea,
+.page-content select {
+  font-size: max(17px, 1em);
+}
+
+.feed-page .feed-count,
+.feed-page .profile-hint,
+.feed-page .muted-copy,
+.feed-page .post-hashtags span,
+.messages-page .message-meta,
+.messages-page .conversation-preview > span,
+.messages-page .message-actions button,
+.agenda-page .semester-heading p,
+.agenda-page .semester-heading div:nth-child(2) > span,
+.agenda-page .event-type,
+.student-card .member-label,
+.student-card .student-date,
+.stat-label,
+.stat-caption,
+.retry-button,
+.back-link,
+.social-hint,
+.active-profile-note,
+.detail-item small,
+.story-caption span {
+  font-size: 15px;
+}
+
+.feed-page .managed-hashtag button,
+.feed-page .publication-actions button,
+.feed-page .comment-actions button {
+  font-size: 15px;
+}
+
+.student-card .student-info h2 {
+  font-size: 21px;
+}
+
+.agenda-page .event-description {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.story-caption h3 {
+  font-size: 18px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .feed-page .composer-card,
+  .feed-page .hashtag-management,
+  .feed-page .publication-card,
+  .messages-page .login-card,
+  .messages-page .messenger-card,
+  .agenda-page .annual-date,
+  .agenda-page .semester-card,
+  .agenda-page .event-card,
+  .stat-card,
+  .page-content .form-page,
+  .page-content .profile-card,
+  app-student-card .student-card,
+  .story-card {
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .feed-page .composer-card:hover,
+  .feed-page .hashtag-management:hover,
+  .feed-page .publication-card:hover,
+  .messages-page .login-card:hover,
+  .messages-page .messenger-card:hover,
+  .agenda-page .annual-date:hover,
+  .agenda-page .semester-card:hover,
+  .agenda-page .event-card:hover,
+  .stat-card:hover,
+  .page-content .form-page:hover,
+  .page-content .profile-card:hover,
+  app-student-card .student-card:hover,
+  .story-card:hover {
+    border-color: #83c9d4;
+    box-shadow: 0 18px 38px rgba(13, 96, 129, 0.16);
+    transform: translateY(-4px);
+  }
+}
+
+.feed-page .composer-card:focus-within,
+.messages-page .login-card:focus-within,
+.page-content .form-page:focus-within {
+  border-color: #55b9c9;
+  box-shadow: 0 0 0 4px rgba(19, 167, 187, 0.12), 0 14px 32px rgba(20, 67, 94, 0.1);
+}
+
+.page-content .feed-page {
+  max-width: 1180px;
+}
+
+.feed-layout {
+  align-items: start;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 292px;
+}
+
+.feed-main-column {
+  min-width: 0;
+}
+
+.feed-sidebar {
+  position: sticky;
+  top: 98px;
+}
+
+.feed-sidebar .hashtag-management {
+  align-items: stretch;
+  border-radius: 20px;
+  display: grid;
+  gap: 17px;
+  margin: 0;
+  padding: 23px;
+}
+
+.feed-sidebar .hashtag-management h2 {
+  line-height: 1.3;
+}
+
+.feed-sidebar .hashtag-list {
+  align-items: stretch;
+  display: grid;
+  gap: 9px;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.feed-sidebar .managed-hashtag {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.feed-page .composer-card {
+  background: linear-gradient(145deg, #f1fbff 0%, #e3f5f8 100%);
+  border-color: #b4dce6;
+}
+
+.feed-page .composer-icon {
+  background: linear-gradient(145deg, #bceff0 0%, #a9dfee 100%);
+  box-shadow: 0 7px 16px rgba(11, 130, 162, 0.14);
+}
+
+.feed-page .composer-card > textarea {
+  min-height: 112px;
+}
+
+.feed-page .composer-options {
+  background: linear-gradient(120deg, #e8f7fb 0%, #e1f4f1 100%);
+  border: 1px solid #b7dfe5;
+  border-radius: 15px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.feed-page .composer-options > summary {
+  align-items: center;
+  color: #176f8d;
+  cursor: pointer;
+  display: flex;
+  font-size: 15px;
+  font-weight: 700;
+  gap: 10px;
+  list-style: none;
+  min-height: 52px;
+  padding: 9px 14px;
+}
+
+.feed-page .composer-options > summary::-webkit-details-marker {
+  display: none;
+}
+
+.feed-page .composer-options > summary::after {
+  color: #078aa4;
+  content: "+";
+  font-size: 22px;
+  margin-left: auto;
+}
+
+.feed-page .composer-options[open] > summary::after {
+  content: "−";
+}
+
+.feed-page .composer-options-icon {
+  align-items: center;
+  background: var(--studiva-gradient);
+  border-radius: 50%;
+  color: #fff;
+  display: inline-flex;
+  flex: 0 0 30px;
+  height: 30px;
+  justify-content: center;
+}
+
+.feed-page .composer-options-content {
+  border-top: 1px solid #c8e5e8;
+  display: grid;
+  gap: 15px;
+  padding: 15px;
+}
+
+.feed-page .publication-card {
+  background: linear-gradient(145deg, #f0f8fc 0%, #e3eff6 100%);
+  border-color: #c1dce8;
+  position: relative;
+}
+
+.feed-page .publication-card::before {
+  background: var(--studiva-gradient);
+  content: "";
+  height: 4px;
+  inset: 0 0 auto;
+  position: absolute;
+}
+
+.feed-sidebar .hashtag-management {
+  background: linear-gradient(145deg, #eff9fc 0%, #dff2f4 100%);
+  border-color: #addbe4;
+}
+
+.feed-page .hashtag-chip.selected {
+  background: var(--studiva-gradient);
+  border-color: transparent;
+  box-shadow: 0 5px 12px rgba(12, 118, 151, 0.2);
+  color: #fff;
+}
+
+.feed-page .post-hashtags span {
+  background: #d3f0f1;
+  border: 1px solid #a9dce1;
+  border-radius: 20px;
+  padding: 5px 10px;
+}
+
+.feed-page .publication-footer .reaction-picker button:nth-child(1).selected {
+  background: #fff0f3;
+  border-color: #f0a3b2;
+  color: #ad3150;
+}
+
+.feed-page .publication-footer .reaction-picker button:nth-child(2).selected {
+  background: #fff6df;
+  border-color: #ebcd7d;
+  color: #8d6912;
+}
+
+.feed-page .publication-footer .reaction-picker button:nth-child(3).selected {
+  background: #e9edff;
+  border-color: #b8c2f0;
+  color: #4859a6;
+}
+
+.feed-page .publication-footer .reaction-picker button:nth-child(4).selected {
+  background: #e5f7ed;
+  border-color: #9bd5b4;
+  color: #28714a;
+}
+
+@media (max-width: 1120px) {
+  .feed-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feed-sidebar {
+    position: static;
+  }
+}
+
+.page-content .feed-page {
+  max-width: none;
+  width: 100%;
+}
+
+.feed-layout {
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 360px);
+}
+
+.feed-page .feed-heading {
+  margin-bottom: 16px;
+}
+
+.feed-page .feed-heading h1 {
+  font-size: clamp(36px, 3vw, 46px);
+}
+
+.feed-page .feed-heading > div > p:last-child,
+.feed-page .composer-author {
+  font-size: 17px;
+}
+
+.feed-page .feed-count,
+.feed-page .profile-hint {
+  font-size: 16px;
+  padding: 12px 16px;
+}
+
+.feed-page .composer-card {
+  margin-bottom: 14px;
+  padding: 32px;
+}
+
+.feed-page .composer-heading h2 {
+  font-size: 24px;
+}
+
+.feed-page .composer-card textarea,
+.feed-page .edit-content textarea {
+  font-size: 18px;
+  min-height: 160px;
+  padding: 18px;
+}
+
+.feed-page .composer-options > summary {
+  font-size: 17px;
+  min-height: 60px;
+  padding: 12px 16px;
+}
+
+.feed-page .composer-options-content {
+  padding: 8px 16px 16px;
+}
+
+.feed-page .primary-button,
+.feed-page .secondary-button {
+  font-size: 16px;
+  min-height: 52px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.feed-page .composer-footer {
+  font-size: 14px;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.feed-page .publication-card {
+  padding: 28px 30px 0;
+}
+
+.feed-page .author-avatar {
+  flex-basis: 54px;
+  height: 54px;
+}
+
+.feed-page .author-details strong {
+  font-size: 18px;
+}
+
+.feed-page .author-details time,
+.feed-page .comment-heading time {
+  font-size: 13px;
+}
+
+.feed-page .publication-content {
+  font-size: 19px;
+}
+
+.feed-page .post-hashtags span {
+  font-size: 15px;
+}
+
+.feed-page .publication-footer {
+  font-size: 15px;
+}
+
+.feed-page .reaction-picker button {
+  font-size: 16px;
+  min-height: 48px;
+  min-width: 52px;
+}
+
+.feed-page .comment-heading strong {
+  font-size: 15px;
+}
+
+.feed-page .comment-body > p,
+.feed-page .comment-body ng-template + p {
+  font-size: 16px;
+}
+
+.feed-page .comment-form input {
+  font-size: 16px;
+  min-height: 52px;
+}
+
+.feed-page .comment-form button {
+  font-size: 17px;
+  min-height: 52px;
+}
+
+.page-content .page-heading h1,
+.page-content .agenda-heading h1,
+.page-content .messages-heading h1 {
+  font-size: clamp(31px, 3.2vw, 39px);
+}
+
+.page-content .form-heading h1 {
+  font-size: 32px;
+}
+
+.page-content .profile-card h1 {
+  font-size: 30px;
+}
+
+.page-content .feed-heading h1 {
+  font-size: clamp(38px, 3vw, 48px);
+}
+
+.feed-sidebar .hashtag-management {
+  gap: 13px;
+  padding: 26px;
+}
+
+.feed-sidebar .hashtag-management h2 {
+  font-size: 19px;
+}
+
+.feed-sidebar .managed-hashtag {
+  font-size: 15px;
+  padding: 10px 12px;
+}
+
+.feed-sidebar .managed-hashtag button {
+  font-size: 14px;
+}
+
+@media (max-width: 1120px) {
+  .feed-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .feed-page .composer-card,
+  .feed-page .publication-card {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .feed-page .composer-card {
+    padding-bottom: 24px;
+    padding-top: 24px;
+  }
+
+  .feed-page .feed-heading h1 {
+    font-size: 36px;
+  }
+}
+
+.feed-filters {
+  background: linear-gradient(120deg, #eef8fb, #e1f3f5);
+  border: 1px solid #c8dfe8;
+  border-radius: 14px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(130px, 1fr));
+  margin-bottom: 16px;
+  padding: 14px;
+}
+
+.feed-filters label,
+.conversation-search {
+  color: #536e81;
+  display: grid;
+  font-size: 15px;
+  font-weight: 700;
+  gap: 5px;
+}
+
+.feed-filters input,
+.feed-filters select,
+.conversation-search input {
+  background: #fff;
+  border: 1px solid #cbdce5;
+  border-radius: 9px;
+  color: #263d52;
+  min-width: 0;
+  padding: 10px 11px;
+  width: 100%;
+}
+
+.academic-meta,
+.recipient-academics {
+  color: #527187;
+  display: block;
+  font-size: 14px;
+  margin-top: 3px;
+}
+
+.student-card .student-academics {
+  color: #176f8d;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 8px 0 0;
+}
+
+.messages-page .conversation-search {
+  margin: 0 7px 12px;
+}
+
+.messages-page .conversation-search input {
+  font-size: 14px;
+}
+
+.messages-page .recipient-academics {
+  border-bottom: 1px solid #e3e7f0;
+  margin: 0;
+  padding: 0 18px 10px;
+}
+
+@media (max-width: 760px) {
+  body .page-content .welcome-banner {
+    min-height: 0;
+    padding: 16px;
+  }
+
+  body .page-content .welcome-banner .banner-art {
+    opacity: 0.16;
+    right: 8px;
+    width: 35%;
+  }
+
+  body .page-content .welcome-banner .banner-copy {
+    max-width: 100%;
+  }
+
+  body .page-content .welcome-banner .banner-copy h2 {
+    font-size: 26px;
+    margin: 8px 0 6px;
+  }
+
+  body .page-content .welcome-banner .banner-link {
+    font-size: 13px;
+    margin-top: 11px;
+  }
+
+  .feed-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  body .page-content .directory-filters label:last-child {
+    grid-column: 1 / -1;
+  }
+
+  body .page-content .student-grid {
+    gap: 12px;
+  }
+
+  .feed-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feed-filters .feed-search,
+  .feed-filters label:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+body .page-content .feed-filters label,
+body .page-content .conversation-search {
+  font-size: 15px;
+}
+
+body .page-content .feed-filters input,
+body .page-content .feed-filters select,
+body .page-content .conversation-search input {
+  font-size: 16px;
+}
+
+body .page-content .academic-meta {
+  font-size: 14px;
+}
+
+body .page-content .student-card p.student-academics {
+  font-size: 15px;
+}
+
+body .page-content p.recipient-academics {
+  font-size: 15px;
+}
+
+.page-content .directory-tools {
+  gap: 8px;
+}
+
+.page-content .directory-filters {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.page-content .directory-filters label {
+  color: #64728a;
+  display: grid;
+  font-weight: 700;
+  gap: 4px;
+}
+
+.page-content .directory-filters select {
+  background: #dce6f3;
+  border: 1px solid #bfd0e5;
+  border-radius: 8px;
+  color: #293650;
+  min-width: 0;
+  padding: 8px 7px;
+  width: 100%;
+}
+
+body .page-content .directory-filters label {
+  font-size: 15px;
+}
+
+body .page-content .directory-filters select {
+  font-size: 16px;
+}
+
+@media (max-width: 700px) {
+  .page-content .directory-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+body .page-content {
+  font-size: clamp(16px, 1.1vw, 18px);
+}
+
+body .page-content p:not(.feed-kicker):not(.section-kicker):not(.messages-kicker):not(.agenda-kicker):not(.eyebrow) {
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.55;
+}
+
+body .page-content p + p {
+  margin-top: 5px;
+}
+
+body .page-content label,
+body .page-content button,
+body .page-content time,
+body .page-content small,
+body .page-content input,
+body .page-content textarea,
+body .page-content select {
+  font-size: 16px;
+}
+
+body .page-content .feed-kicker,
+body .page-content .section-kicker,
+body .page-content .messages-kicker,
+body .page-content .agenda-kicker,
+body .page-content .eyebrow {
+  font-size: 12px;
+}
+
+body .page-content .page-heading,
+body .page-content .feed-heading,
+body .page-content .agenda-heading,
+body .page-content .messages-heading {
+  margin-bottom: 16px;
+}
+
+body .page-content .page-heading h1,
+body .page-content .agenda-heading h1,
+body .page-content .messages-heading h1 {
+  font-size: clamp(29px, 2.8vw, 36px);
+}
+
+body .page-content .feed-heading h1 {
+  font-size: clamp(32px, 2.8vw, 40px);
+}
+
+body .page-content .form-heading h1 {
+  font-size: 30px;
+}
+
+body .page-content .profile-card h1 {
+  font-size: 30px;
+}
+
+body .page-content .section-heading h2,
+body .page-content .semester-heading h2,
+body .page-content .messages-page .login-card h2 {
+  font-size: 20px;
+}
+
+body .page-content .annual-date h2,
+body .page-content .event-copy h3,
+body .page-content .conversation-sidebar-heading h2 {
+  font-size: 16px;
+}
+
+body .page-content .feed-count,
+body .page-content .profile-hint,
+body .page-content .muted-copy,
+body .page-content .post-hashtags span,
+body .page-content .message-meta,
+body .page-content .conversation-preview > span,
+body .page-content .message-actions button,
+body .page-content .semester-heading p,
+body .page-content .semester-heading div:nth-child(2) > span,
+body .page-content .event-type,
+body .page-content .member-label,
+body .page-content .student-date,
+body .page-content .stat-label,
+body .page-content .stat-caption,
+body .page-content .retry-button,
+body .page-content .back-link,
+body .page-content .social-hint,
+body .page-content .active-profile-note,
+body .page-content .detail-item small,
+body .page-content .story-caption span {
+  font-size: 14px;
+}
+
+body .page-content .conversation-preview strong,
+body .page-content .message-content,
+body .page-content .detail-item strong,
+body .page-content .detail-item a {
+  font-size: 16px;
+}
+
+body .page-content .managed-hashtag button,
+body .page-content .publication-actions button,
+body .page-content .comment-actions button {
+  font-size: 14px;
+}
+
+body .page-content .school-year span,
+body .page-content .date-kind,
+body .page-content .semester-count,
+body .page-content .event-date {
+  font-size: 14px;
+}
+
+body .page-content .agenda-page .event-description {
+  font-size: 16px;
+}
+
+.page-content .feed-page .video-upload-field {
+  background: #f3f8fb;
+  border: 1px dashed #b8d3df;
+  border-radius: 12px;
+  margin-top: 14px;
+  padding: 14px;
+}
+
+.page-content .feed-page .video-upload-label {
+  color: #526a80;
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.page-content .feed-page .video-upload-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.page-content .feed-page .video-upload-actions small {
+  color: #6f7f8e;
+  font-size: 14px;
+}
+
+.page-content .feed-page .video-error {
+  color: #bd4a43;
+  margin: 9px 0 0;
+}
+
+.page-content .feed-page .publication-video {
+  aspect-ratio: 9 / 16;
+  background: #101723;
+  border-radius: 14px;
+  display: block;
+  margin: 14px auto;
+  max-height: 70vh;
+  max-width: 100%;
+  object-fit: contain;
+  width: min(100%, 400px);
+}
+
+.page-content .feed-page .video-preview > button {
+  display: flex;
+  margin: 0 auto;
+}
+
+.page-content .feed-page .composer-emoji-picker {
+  margin: 8px 0 12px;
+}
+
+.page-content .feed-page .comment-form {
+  align-items: flex-start;
+}
+
+.page-content .feed-page .comment-composer-fields {
+  flex: 1;
+  min-width: 0;
+}
+
+.page-content .feed-page .comment-composer-fields input {
+  width: 100%;
+}
+
+.page-content .feed-page .comment-composer-fields .emoji-picker {
+  margin-top: 7px;
+}
+
+@media (max-width: 560px) {
+  body .page-content p:not(.feed-kicker):not(.section-kicker):not(.messages-kicker):not(.agenda-kicker):not(.eyebrow) {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  body .page-content label,
+  body .page-content button,
+  body .page-content time,
+  body .page-content small,
+  body .page-content input,
+  body .page-content textarea,
+  body .page-content select {
+    font-size: 15px;
+  }
+
+  body .page-content .welcome-banner p {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  body .page-content .feed-filters input,
+  body .page-content .feed-filters select,
+  body .page-content .directory-filters select {
+    font-size: 14px;
+  }
+
+  body .page-content .directory-filters label {
+    font-size: 14px;
+  }
+
+  body .page-content .stat-label,
+  body .page-content .student-date,
+  body .page-content .story-caption span {
+    font-size: 12px;
+  }
+
+  body .page-content .section-heading {
+    gap: 10px;
+  }
+
+  body .page-content .welcome-banner .banner-tag {
+    font-size: 11px;
+  }
+
+  body .page-content .welcome-banner .banner-link {
+    font-size: 13px;
+  }
+
+  body .page-content .page-heading h1,
+  body .page-content .agenda-heading h1,
+  body .page-content .messages-heading h1 {
+    font-size: 30px;
+  }
+
+  body .page-content .feed-heading h1 {
+    font-size: 32px;
+  }
+
+  body .page-content .form-heading h1 {
+    font-size: 28px;
+  }
+
+  body .page-content .page-heading {
+    gap: 12px;
+  }
+
+  body .page-content .page-heading .primary-button,
+  body .page-content .feed-page .primary-button,
+  body .page-content .feed-page .secondary-button,
+  body .page-content .messages-page .primary-button,
+  body .page-content .messages-page .secondary-button {
+    font-size: 15px;
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  .feed-page .composer-card {
+    padding-bottom: 18px;
+    padding-top: 18px;
+  }
+
+  .feed-page .publication-card {
+    padding-top: 20px;
+  }
+
+  .feed-page .composer-heading h2,
+  .feed-page .hashtag-management h2 {
+    font-size: 20px;
+  }
+
+  .feed-page .publication-content {
+    font-size: 16px;
+    margin: 14px 0;
+  }
+
+  .messages-page .login-card {
+    padding: 22px 17px;
+  }
+
+  .page-content .form-page {
+    padding: 22px 16px;
+  }
+
+  .page-content .profile-card .profile-main {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .feed-page .feed-heading {
+    gap: 8px;
+  }
+
+  .feed-page .feed-count {
+    font-size: 14px;
+    padding: 8px 11px;
+  }
+
+  .page-content .stories-grid {
+    gap: 10px;
+  }
+
+  .page-content .story-card {
+    height: 180px;
+  }
+
+  .page-content app-student-card .student-card {
+    padding: 16px;
+  }
+
+  .page-content app-student-card .avatar {
+    height: 48px;
+    width: 48px;
+  }
+
+  .page-content app-student-card .student-info h2 {
+    font-size: 18px;
+    margin: 12px 0 4px;
+  }
+
+  .page-content app-student-card .student-date {
+    margin-top: 8px;
+  }
+
+  .page-content app-student-card .card-actions {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  body .page-content .page-heading,
+  body .page-content .feed-heading,
+  body .page-content .agenda-heading,
+  body .page-content .messages-heading {
+    margin-bottom: 12px;
+  }
+
+  body .page-content .page-heading h1:first-of-type {
+    font-size: 28px;
+  }
+
+  body .page-content .agenda-page .agenda-heading h1:first-of-type,
+  body .page-content .messages-page .messages-heading h1:first-of-type {
+    font-size: 28px;
+  }
+
+  body .page-content .feed-page .feed-heading h1:first-of-type {
+    font-size: 30px;
+  }
+
+  body .page-content .messages-page .messages-heading > div > p:last-child {
+    margin: 6px 0 0;
+  }
+
+  body .page-content .students-section {
+    margin-bottom: 16px;
+  }
+
+  body .page-content .section-heading {
+    margin-bottom: 12px;
+  }
+
+  body .page-content .stats-row {
+    gap: 8px;
+    margin: 12px 0 18px;
+  }
+
+  body .page-content .stat-card {
+    min-height: 88px;
+    padding: 9px;
+  }
+
+  body .page-content .campus-stories {
+    margin-top: 20px;
+  }
+
+  body .page-content app-student-card .student-card {
+    padding: 14px;
+  }
+
+  body .page-content app-student-card .avatar {
+    height: 44px;
+    width: 44px;
+  }
+
+  body .page-content app-student-card .student-info h2 {
+    font-size: 17px;
+    margin: 10px 0 4px;
+  }
+
+  body .page-content .student-card .student-email {
+    font-size: 14px;
+  }
+
+  body .page-content .student-card p.student-academics {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+
+  body .page-content app-student-card .card-actions {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+
+  body .page-content .agenda-heading {
+    gap: 9px;
+  }
+
+  body .page-content .agenda-page .agenda-heading {
+    gap: 8px;
+  }
+
+  body .page-content .school-year {
+    gap: 3px;
+    padding: 9px 12px;
+  }
+
+  body .page-content .agenda-intro {
+    font-size: 14px;
+    line-height: 1.45;
+    margin-top: 6px;
+  }
+
+  body .page-content .sample-notice {
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 9px 11px;
+  }
+
+  body .page-content .agenda-page .sample-notice p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  body .page-content .agenda-page .annual-dates {
+    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 16px;
+  }
+
+  body .page-content .agenda-page .annual-date {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  body .page-content .agenda-page .annual-date:last-child {
+    grid-column: 1 / -1;
+  }
+
+  body .page-content .agenda-page .annual-date h2 {
+    font-size: 15px;
+  }
+
+  body .page-content .agenda-page .annual-date p {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  body .page-content .semester-list {
+    gap: 14px;
+  }
+
+  body .page-content .semester-heading {
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  body .page-content .semester-number {
+    flex-basis: 38px;
+    height: 38px;
+  }
+
+  body .page-content .agenda-page .event-grid {
+    gap: 9px;
+    padding: 10px;
+  }
+
+  body .page-content .agenda-page .event-card {
+    grid-template-columns: 96px minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  body .page-content .agenda-page .event-photo {
+    min-height: 120px;
+  }
+
+  body .page-content .agenda-page .event-copy {
+    padding: 10px;
+  }
+
+  body .page-content .agenda-page .event-description {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  body .page-content .feed-page .feed-heading {
+    margin-bottom: 12px;
+  }
+
+  body .page-content .feed-page .feed-count {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+
+  body .page-content .feed-filters {
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 11px;
+  }
+
+  body .page-content .feed-filters label {
+    font-size: 14px;
+    gap: 4px;
+  }
+
+  body .page-content .feed-filters input,
+  body .page-content .feed-filters select {
+    min-height: 42px;
+    padding: 8px;
+  }
+
+  body .page-content .feed-page .composer-card {
+    margin-bottom: 12px;
+    padding: 16px;
+  }
+
+  body .page-content .feed-page .composer-card textarea {
+    font-size: 15px;
+    line-height: 1.45;
+    min-height: 90px;
+    padding: 12px;
+  }
+
+  body .page-content .feed-page .composer-author {
+    margin: 6px 0 4px;
+  }
+
+  body .page-content .feed-page .composer-options {
+    margin-top: 8px;
+  }
+
+  body .page-content .feed-page .composer-options > summary {
+    font-size: 14px;
+    line-height: 1.3;
+    min-height: 42px;
+    padding: 7px 10px;
+  }
+
+  body .page-content .feed-page .composer-options-content {
+    gap: 10px;
+    padding: 9px;
+  }
+
+  body .page-content .feed-page .emoji-picker {
+    gap: 3px;
+    margin: 4px 0 6px;
+  }
+
+  body .page-content .feed-page .emoji-picker > span {
+    flex-basis: 100%;
+    font-size: 13px;
+  }
+
+  body .page-content .feed-page .emoji-picker button {
+    flex: 0 0 40px;
+    min-height: 40px;
+    min-width: 40px;
+    padding: 4px;
+  }
+
+  body .page-content .feed-page .publication-card {
+    padding: 16px 14px 0;
+  }
+
+  body .page-content .feed-page .publication-content {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 12px 0;
+  }
+
+  body .page-content .feed-page .publication-footer {
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+  body .page-content .feed-page .composer-footer {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  body .page-content .messages-page .login-card {
+    margin: 10px auto;
+    padding: 16px 14px;
+  }
+
+  body .page-content .messages-page .login-card h2 {
+    font-size: 18px;
+  }
+
+  body .page-content .messages-page .login-description {
+    font-size: 14px;
+    line-height: 1.45;
+    margin: 6px auto 10px;
+  }
+
+  body .page-content .messages-page .login-form {
+    gap: 8px;
+  }
+
+  body .page-content .messages-page .login-form input {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
+  body .page-content .messages-page .messenger-card {
+    min-height: min(62vh, 480px);
+  }
+
+  body .page-content .messages-page .message-list {
+    gap: 9px;
+    padding: 14px;
+  }
+
+  body .page-content .messages-page .message-composer {
+    padding: 10px 12px;
+  }
+
+  body .page-content .messages-page .message-composer textarea {
+    min-height: 80px;
+  }
+
+  body .page-content .messages-page .emoji-picker button {
+    min-height: 40px;
+    min-width: 40px;
+  }
+
+  body .page-content .messages-page .emoji-picker {
+    gap: 3px;
+  }
+
+  body .page-content .messages-page .emoji-picker > span {
+    flex-basis: 100%;
+    font-size: 13px;
+  }
+
+  body .page-content .form-page {
+    padding: 18px 14px;
+  }
+
+  body .page-content .form-page .form-heading h1 {
+    font-size: 28px;
+  }
+
+  body .page-content .back-link {
+    margin-bottom: 14px;
+  }
+
+  body .page-content .form-heading {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+  }
+
+  body .page-content .form-icon {
+    margin-bottom: 12px;
+  }
+
+  body .page-content .form-page form,
+  body .page-content .form-page .field-row {
+    gap: 14px;
+  }
+
+  body .page-content .form-page label {
+    gap: 5px;
+  }
+
+  body .page-content .form-page input,
+  body .page-content .form-page select {
+    height: 46px;
+  }
+
+  body .page-content .academic-section {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  body .page-content .form-actions {
+    gap: 8px;
+    margin-top: 3px;
+    padding-top: 14px;
+  }
+
+  body .page-content .profile-cover {
+    height: 140px;
+  }
+
+  body .page-content .profile-main {
+    padding: 0 18px 20px;
+  }
+
+  body .page-content .profile-avatar {
+    height: 76px;
+    margin-top: -38px;
+    width: 76px;
+  }
+
+  body .page-content .profile-actions {
+    margin-top: -27px;
+  }
+
+  body .page-content .profile-card h1 {
+    font-size: 26px;
+  }
+
+  body .page-content .profile-subtitle {
+    margin-bottom: 16px;
+  }
+
+  body .page-content .social-profile-panel {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+  }
+
+  body .page-content .social-counts {
+    gap: 12px;
+  }
+
+  body .page-content .profile-details {
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 14px 0;
+  }
+}
+
+@media (max-width: 339px) {
+  body .page-content .agenda-page .annual-dates {
+    grid-template-columns: 1fr;
+  }
+
+  body .page-content .agenda-page .annual-date:last-child {
+    grid-column: auto;
+  }
+}
+
+html,
+body {
+  background: var(--studiva-canvas);
+  color: var(--studiva-ink);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline-color: rgba(112, 88, 213, 0.42);
+}
+
+::selection {
+  background: #d8d0ff;
+  color: var(--studiva-ink);
+}
+
+body .page-content .feed-kicker,
+body .page-content .section-kicker,
+body .page-content .messages-kicker,
+body .page-content .agenda-kicker,
+body .page-content .eyebrow,
+body .page-content .retry-button,
+body .page-content .student-card .student-academics {
+  color: var(--studiva-violet);
+}
+
+body .page-content .page-heading h1,
+body .page-content .feed-heading h1,
+body .page-content .agenda-heading h1,
+body .page-content .messages-heading h1,
+body .page-content .section-heading h2,
+body .page-content .semester-heading h2,
+body .page-content .form-heading h1,
+body .page-content .profile-card h1 {
+  color: var(--studiva-ink);
+}
+
+body .page-content .composer-card,
+body .page-content .hashtag-management,
+body .page-content .publication-card,
+body .page-content .messages-page .login-card,
+body .page-content .messages-page .messenger-card,
+body .page-content .agenda-page .annual-date,
+body .page-content .agenda-page .semester-card,
+body .page-content app-student-card .student-card,
+body .page-content .form-page,
+body .page-content .profile-card {
+  background: #fff;
+  border-color: #e7e3f3;
+  box-shadow: 0 14px 34px rgba(49, 39, 101, 0.08);
+}
+
+body .page-content .feed-page .composer-card {
+  background: linear-gradient(145deg, #fff 0%, #faf9ff 100%);
+}
+
+body .page-content .feed-page .publication-card {
+  background: linear-gradient(145deg, #fff 0%, #fdfcff 100%);
+}
+
+body .page-content .feed-page .composer-icon,
+body .page-content .agenda-page .semester-number,
+body .page-content .student-card .avatar,
+body .page-content .messages-page .conversation-avatar {
+  background: var(--studiva-gradient);
+  color: #fff;
+}
+
+body .page-content .feed-page .composer-options,
+body .page-content .feed-page .feed-filters,
+body .page-content .feed-page .hashtag-management,
+body .page-content .messages-page .conversation-sidebar,
+body .page-content .agenda-page .sample-notice,
+body .page-content .academic-section,
+body .page-content .social-profile-panel {
+  background: var(--studiva-gradient-soft);
+  border-color: #e1dcf3;
+}
+
+body .page-content .feed-page .hashtag-chip,
+body .page-content .feed-page .managed-hashtag,
+body .page-content .feed-page .post-hashtags span {
+  background: var(--studiva-lilac);
+  border-color: #ded7f5;
+  color: #51449a;
+}
+
+body .page-content .feed-page .hashtag-chip.selected {
+  background: var(--studiva-gradient);
+  border-color: transparent;
+  color: #fff;
+}
+
+body .page-content .feed-page .primary-button,
+body .page-content .messages-page .primary-button,
+body .page-content .page-heading .primary-button,
+body .page-content .form-page .primary-button,
+body .page-content .profile-card .primary-button {
+  background: var(--studiva-gradient);
+  border-color: transparent;
+  color: #fff;
+}
+
+body .page-content .feed-page .secondary-button,
+body .page-content .messages-page .secondary-button,
+body .page-content .form-page .secondary-button,
+body .page-content .profile-card .secondary-button {
+  background: #fff;
+  border-color: #ded9ef;
+  color: #51449a;
+}
+
+body .page-content .stat-card {
+  background: linear-gradient(145deg, #fff 0%, #f4f1ff 100%);
+  border-color: #e2dcf4;
+  box-shadow: 0 8px 22px rgba(49, 39, 101, 0.06);
+}
+
+body .page-content .stat-icon.purple,
+body .page-content .stat-icon.blue {
+  background: var(--studiva-lilac);
+  color: var(--studiva-violet);
+}
+
+body .page-content .stat-icon.peach {
+  background: var(--studiva-mint);
+  color: #218c7d;
+}
+
+body .page-content .search-box,
+body .page-content .directory-filters select,
+body .page-content .feed-filters input,
+body .page-content .feed-filters select,
+body .page-content .conversation-search input,
+body .page-content .form-page input,
+body .page-content .form-page select,
+body .page-content .composer-card textarea,
+body .page-content .login-form input,
+body .page-content .message-composer textarea {
+  background-color: #fbfaff;
+  border-color: #e0dcf0;
+}
+
+body .page-content .search-box:focus-within,
+body .page-content input:focus,
+body .page-content textarea:focus,
+body .page-content select:focus {
+  border-color: var(--studiva-violet);
+  box-shadow: 0 0 0 3px rgba(112, 88, 213, 0.12);
+}
+
+body .page-content .banner-tag-mark {
+  color: var(--studiva-gold);
+}
+
+body .page-content .story-card,
+body .page-content .agenda-page .event-card {
+  border-color: #e4e0f1;
+  box-shadow: 0 8px 20px rgba(49, 39, 101, 0.07);
+}
+
+.mobile-community-strip {
+  display: none;
+}
+
+.mobile-composer-title {
+  display: none;
+}
+
+.feed-filter-panel,
+.feed-filter-content,
+.mobile-composer-panel,
+.mobile-composer-content {
+  display: contents;
+}
+
+.feed-filter-summary,
+.mobile-composer-summary {
+  display: none;
+}
+
+body .event-editor-backdrop {
+  align-items: center;
+  background: rgba(25, 20, 57, 0.56);
+  display: grid;
+  inset: 0;
+  justify-items: center;
+  overflow-y: auto;
+  padding: 24px;
+  position: fixed;
+  z-index: 15;
+}
+
+body .page-content .event-editor {
+  background: #fff;
+  border: 1px solid #e7e3f3;
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(20, 14, 53, 0.28);
+  max-height: calc(100vh - 48px);
+  max-width: 680px;
+  overflow-y: auto;
+  padding: 26px;
+  width: 100%;
+}
+
+body .page-content .event-editor-heading {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+body .page-content .event-editor-heading .section-kicker {
+  color: var(--studiva-violet);
+  margin-bottom: 4px;
+}
+
+body .page-content .event-editor-heading h2 {
+  color: var(--studiva-ink);
+  font-size: 23px;
+  margin: 0;
+}
+
+body .page-content .editor-close {
+  align-items: center;
+  background: #f3f1fb;
+  border: 0;
+  border-radius: 50%;
+  color: #51449a;
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 36px;
+  font-size: 24px;
+  height: 36px;
+  justify-content: center;
+}
+
+body .page-content .event-editor-fields {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body .page-content .event-editor-fields label {
+  color: #514d6a;
+  display: grid;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 6px;
+  min-width: 0;
+}
+
+body .page-content .event-editor-fields input,
+body .page-content .event-editor-fields select,
+body .page-content .event-editor-fields textarea {
+  background: #fbfaff;
+  border: 1px solid #e0dcf0;
+  border-radius: 10px;
+  color: var(--studiva-ink);
+  font: inherit;
+  font-size: 15px;
+  min-height: 44px;
+  min-width: 0;
+  padding: 9px 11px;
+  width: 100%;
+}
+
+body .page-content .event-editor-fields textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+
+body .page-content .event-editor-fields input:focus,
+body .page-content .event-editor-fields select:focus,
+body .page-content .event-editor-fields textarea:focus {
+  border-color: var(--studiva-violet);
+  box-shadow: 0 0 0 3px rgba(112, 88, 213, 0.12);
+  outline: 0;
+}
+
+body .page-content .event-editor-fields .editor-wide {
+  grid-column: 1 / -1;
+}
+
+body .page-content .optional-label {
+  color: #8a859f;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+body .page-content .semester-assignment {
+  background: var(--studiva-gradient-soft);
+  border-radius: 10px;
+  color: #5b557a;
+  margin: 16px 0 0;
+  padding: 10px 12px;
+}
+
+body .page-content .semester-assignment strong {
+  color: #51449a;
+}
+
+body .page-content .event-editor .agenda-feedback {
+  margin-top: 12px;
+}
+
+body .page-content .event-editor-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body .page-content .composer-card:hover,
+  body .page-content .hashtag-management:hover,
+  body .page-content .publication-card:hover,
+  body .page-content .messages-page .login-card:hover,
+  body .page-content .messages-page .messenger-card:hover,
+  body .page-content .agenda-page .annual-date:hover,
+  body .page-content .agenda-page .semester-card:hover,
+  body .page-content .agenda-page .event-card:hover,
+  body .page-content .stat-card:hover,
+  body .page-content .form-page:hover,
+  body .page-content .profile-card:hover,
+  body .page-content app-student-card .student-card:hover {
+    border-color: #c9c0ef;
+    box-shadow: 0 18px 38px rgba(49, 39, 101, 0.14);
+  }
+}
+
+@media (max-width: 420px) {
+  body .event-editor-backdrop {
+    align-items: start;
+    padding: 12px;
+  }
+
+  body .page-content .event-editor {
+    border-radius: 16px;
+    max-height: calc(100vh - 24px);
+    padding: 19px 16px;
+  }
+
+  body .page-content .event-editor-fields {
+    grid-template-columns: 1fr;
+  }
+
+  body .page-content .event-editor-fields .editor-wide {
+    grid-column: auto;
+  }
+
+  body .page-content .event-editor-heading h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell.feed-active {
+    --feed-canvas: #080d1d;
+    --feed-surface: #121b31;
+    --feed-surface-raised: #1b2540;
+    --feed-border: #293553;
+    --feed-text: #f3f4ff;
+    --feed-muted: #a4acc6;
+    --feed-accent: #a48aff;
+  }
+
+  .app-shell.feed-active .main-area {
+    background: var(--feed-canvas);
+    color: var(--feed-text);
+  }
+
+  .app-shell.feed-active .topbar {
+    background: #0c1327;
+    border-bottom-color: #202a45;
+    color: var(--feed-text);
+    height: 56px;
+    padding: 0 9px;
+  }
+
+  .app-shell.feed-active .breadcrumb,
+  .app-shell.feed-active .topbar-logo {
+    display: none;
+  }
+
+  .app-shell.feed-active .mobile-feed-brand {
+    display: inline-flex;
+    font-size: 15px;
+  }
+
+  .app-shell.feed-active .mobile-feed-brand img {
+    height: 27px;
+    width: 27px;
+  }
+
+  .app-shell.feed-active .topbar-actions {
+    gap: 7px;
+  }
+
+  .app-shell.feed-active .active-profile,
+  .app-shell.feed-active .desktop-profile-avatar {
+    display: none;
+  }
+
+  .app-shell.feed-active .mobile-inbox {
+    color: #d6d8ed;
+    display: inline-flex;
+    height: 32px;
+    width: 30px;
+  }
+
+  .app-shell.feed-active .mobile-profile-switcher {
+    display: block;
+    position: relative;
+  }
+
+  .app-shell.feed-active .mobile-profile-switcher > summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .app-shell.feed-active .mobile-profile-switcher > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .app-shell.feed-active .mobile-profile-switcher .topbar-avatar {
+    background: var(--studiva-gradient);
+    color: #fff;
+    display: inline-flex;
+    height: 29px;
+    width: 29px;
+  }
+
+  .app-shell.feed-active .mobile-profile-options {
+    background: #151e35;
+    border: 1px solid #303a58;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    color: #e8e9f8;
+    display: none;
+    gap: 6px;
+    min-width: min(230px, calc(100vw - 24px));
+    padding: 11px;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 9px);
+    z-index: 6;
+  }
+
+  .app-shell.feed-active .mobile-profile-switcher[open] .mobile-profile-options {
+    display: grid;
+  }
+
+  .app-shell.feed-active .mobile-profile-options > span {
+    color: #b7a4ff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .app-shell.feed-active .mobile-profile-options select {
+    background: #0d1428;
+    border: 1px solid #303a58;
+    border-radius: 8px;
+    color: #e8e9f8;
+    font: inherit;
+    font-size: 12px;
+    min-height: 36px;
+    padding: 0 8px;
+  }
+
+  .app-shell.feed-active .page-content {
+    padding: 11px 12px 18px;
+  }
+
+  body .app-shell.feed-active .page-content .feed-page {
+    color: var(--feed-text);
+    max-width: none;
+  }
+
+  body .app-shell.feed-active .page-content .feed-heading {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-community-strip {
+    display: block;
+    margin: 0 0 2px;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-community-heading {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-community-heading p {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-community-heading h2 {
+    color: var(--feed-text);
+    font-size: 13px;
+    margin: 0;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-community-heading > a {
+    color: #b7a4ff;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-community-list {
+    display: flex;
+    gap: 11px;
+    overflow-x: auto;
+    padding: 1px 1px 4px;
+    scrollbar-width: none;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-community-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-community-profile {
+    align-items: center;
+    color: #e7e8f7;
+    display: flex;
+    flex: 0 0 56px;
+    flex-direction: column;
+    font-size: 9px;
+    gap: 3px;
+    min-width: 0;
+    text-decoration: none;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-community-avatar {
+    align-items: center;
+    background: linear-gradient(145deg, #1a2340, #10182d);
+    border: 2px solid #8a69ff;
+    border-radius: 50%;
+    color: #fff;
+    display: inline-flex;
+    height: 42px;
+    justify-content: center;
+    overflow: hidden;
+    padding: 2px;
+    width: 42px;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-community-avatar img {
+    border: 1px solid #151a32;
+    border-radius: 50%;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-community-avatar > span {
+    align-items: center;
+    background: var(--studiva-gradient);
+    border-radius: 50%;
+    display: inline-flex;
+    height: 100%;
+    justify-content: center;
+    width: 100%;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-community-name {
+    max-width: 62px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-community-empty {
+    color: var(--feed-muted);
+    font-size: 12px;
+    margin: 4px 0;
+  }
+
+  body .app-shell.feed-active .page-content .feed-filters {
+    background: transparent;
+    border: 0;
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 3px;
+    padding: 0;
+  }
+
+  body .app-shell.feed-active .page-content .feed-filter-panel {
+    background: transparent;
+    border: 0;
+    display: block;
+    overflow: visible;
+  }
+
+  body .app-shell.feed-active .page-content .feed-filter-summary {
+    align-items: center;
+    color: #b6a4ff;
+    cursor: pointer;
+    display: flex;
+    font-size: 0;
+    font-weight: 700;
+    gap: 5px;
+    justify-content: flex-end;
+    list-style: none;
+    min-height: 28px;
+    padding: 0;
+    width: 28px;
+  }
+
+  body .app-shell.feed-active .page-content .feed-filter-summary-label {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .feed-filter-summary > span:last-child {
+    font-size: 18px;
+  }
+
+  body .app-shell.feed-active .page-content .feed-filter-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .feed-filter-panel[open] .feed-filter-summary {
+    border-bottom: 0;
+  }
+
+  body .app-shell.feed-active .page-content .feed-filter-panel:not([open]) .feed-filter-content {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .feed-filter-panel[open] .feed-filter-content {
+    display: grid;
+    gap: 9px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+  }
+
+  body .app-shell.feed-active .page-content .feed-filter-content label {
+    color: var(--feed-muted);
+    font-size: 12px;
+  }
+
+  body .app-shell.feed-active .page-content .feed-filter-content .feed-search {
+    grid-column: 1 / -1;
+  }
+
+  body .app-shell.feed-active .page-content .feed-filter-content input,
+  body .app-shell.feed-active .page-content .feed-filter-content select {
+    background: #0d1428;
+    border: 1px solid #303a58;
+    border-radius: 9px;
+    color: var(--feed-text);
+    font-size: 13px;
+    min-height: 39px;
+    padding: 7px 9px;
+  }
+
+  body .app-shell.feed-active .page-content .profile-hint {
+    background: #1d203b;
+    border-color: #39335e;
+    color: #d4cbff;
+    font-size: 12px;
+  }
+
+  body .app-shell.feed-active .page-content .feed-message.error {
+    background: #3a202e;
+    color: #ffc8c2;
+  }
+
+  body .app-shell.feed-active .page-content .feed-message.success {
+    background: #17352f;
+    color: #b9f1dc;
+  }
+
+  body .app-shell.feed-active .page-content .feed-layout {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body .app-shell.feed-active .page-content .composer-card,
+  body .app-shell.feed-active .page-content .publication-card,
+  body .app-shell.feed-active .page-content .hashtag-management,
+  body .app-shell.feed-active .page-content .feed-state {
+    background: var(--feed-surface);
+    border: 1px solid var(--feed-border);
+    border-radius: 17px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    color: var(--feed-text);
+  }
+
+  body .app-shell.feed-active .page-content .composer-card {
+    margin-bottom: 9px;
+    padding: 0;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-composer-panel {
+    display: block;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-composer-summary {
+    align-items: center;
+    background: #19233d;
+    border-radius: 15px;
+    color: #aab2cb;
+    cursor: pointer;
+    display: flex;
+    gap: 9px;
+    list-style: none;
+    min-height: 48px;
+    padding: 6px 9px;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-composer-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-composer-avatar {
+    align-items: center;
+    background: linear-gradient(145deg, #885eff, #5136c7);
+    border-radius: 50%;
+    color: #fff;
+    display: inline-flex;
+    flex: 0 0 34px;
+    height: 34px;
+    justify-content: center;
+    overflow: hidden;
+    width: 34px;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-composer-avatar img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-composer-prompt {
+    background: #222d4b;
+    border-radius: 11px;
+    flex: 1;
+    font-size: 12px;
+    min-height: 32px;
+    padding: 6px 11px;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-composer-plus {
+    align-items: center;
+    background: #302658;
+    border-radius: 50%;
+    color: #c9b9ff;
+    display: inline-flex;
+    font-size: 19px;
+    height: 29px;
+    justify-content: center;
+    width: 29px;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-composer-panel:not([open]) .mobile-composer-content {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-composer-panel[open] .mobile-composer-content {
+    display: block;
+    padding: 12px;
+  }
+
+  body .app-shell.feed-active .page-content .composer-heading {
+    display: none;
+    gap: 9px;
+  }
+
+  body .app-shell.feed-active .page-content .composer-author {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .composer-icon {
+    background: #29234d;
+    border-radius: 50%;
+    color: #b9a5ff;
+    height: 36px;
+    width: 36px;
+  }
+
+  body .app-shell.feed-active .page-content .composer-heading .section-kicker {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .composer-heading h2 {
+    color: var(--feed-text);
+    font-size: 15px;
+  }
+
+  body .app-shell.feed-active .page-content .desktop-composer-title {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .mobile-composer-title {
+    display: inline;
+  }
+
+  body .app-shell.feed-active .page-content .composer-author {
+    color: var(--feed-muted);
+    font-size: 11px;
+    margin: 7px 0;
+  }
+
+  body .app-shell.feed-active .page-content .composer-author strong {
+    color: #c9bcff;
+  }
+
+  body .app-shell.feed-active .page-content .composer-card textarea,
+  body .app-shell.feed-active .page-content .edit-content textarea,
+  body .app-shell.feed-active .page-content .edit-content input,
+  body .app-shell.feed-active .page-content .image-url-field input,
+  body .app-shell.feed-active .page-content .new-hashtag-row input {
+    background: #0d1428;
+    border-color: #303a58;
+    border-radius: 12px;
+    color: var(--feed-text);
+    font-size: 14px;
+  }
+
+  body .app-shell.feed-active .page-content .composer-card textarea {
+    min-height: 58px;
+    padding: 10px 12px;
+  }
+
+  body .app-shell.feed-active .page-content .composer-card textarea::placeholder,
+  body .app-shell.feed-active .page-content .comment-form input::placeholder {
+    color: #8d96b2;
+  }
+
+  body .app-shell.feed-active .page-content .composer-emoji-picker {
+    flex-wrap: nowrap;
+    gap: 5px;
+    margin: 8px 0 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  body .app-shell.feed-active .page-content .composer-emoji-picker::-webkit-scrollbar {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .composer-emoji-picker > span {
+    color: var(--feed-muted);
+    flex: 0 0 auto;
+    font-size: 11px;
+  }
+
+  body .app-shell.feed-active .page-content .composer-emoji-picker button {
+    background: var(--feed-surface-raised);
+    border-color: #303a58;
+    color: var(--feed-text);
+    flex: 0 0 34px;
+    min-height: 34px;
+    min-width: 34px;
+    padding: 3px;
+  }
+
+  body .app-shell.feed-active .page-content .composer-options {
+    background: #151d35;
+    border-color: var(--feed-border);
+    border-radius: 12px;
+    margin-top: 8px;
+  }
+
+  body .app-shell.feed-active .page-content .composer-options > summary {
+    color: #d9d3f7;
+    font-size: 12px;
+    min-height: 40px;
+    padding: 6px 10px;
+  }
+
+  body .app-shell.feed-active .page-content .composer-options-content {
+    border-top-color: var(--feed-border);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  body .app-shell.feed-active .page-content .image-url-field,
+  body .app-shell.feed-active .page-content .video-upload-label,
+  body .app-shell.feed-active .page-content .video-upload-actions small {
+    color: var(--feed-muted);
+  }
+
+  body .app-shell.feed-active .page-content .hashtag-picker {
+    border-top-color: var(--feed-border);
+  }
+
+  body .app-shell.feed-active .page-content .composer-footer {
+    border-top-color: var(--feed-border);
+    color: var(--feed-muted);
+    font-size: 11px;
+    margin-top: 9px;
+    padding-top: 9px;
+  }
+
+  body .app-shell.feed-active .page-content .composer-footer .primary-button,
+  body .app-shell.feed-active .page-content .inline-actions .primary-button {
+    background: linear-gradient(135deg, #865dff, #583bd3);
+    border: 0;
+    border-radius: 11px;
+    color: #fff;
+    min-height: 38px;
+  }
+
+  body .app-shell.feed-active .page-content .publication-list {
+    gap: 11px;
+  }
+
+  body .app-shell.feed-active .page-content .publication-card {
+    border-radius: 17px;
+    padding: 14px 14px 0;
+  }
+
+  body .app-shell.feed-active .page-content .publication-header {
+    gap: 9px;
+  }
+
+  body .app-shell.feed-active .page-content .author-avatar {
+    background: linear-gradient(145deg, #302a59, #1a2140);
+    border-color: #7256d6;
+    color: #d9cdff;
+    flex-basis: 39px;
+    height: 39px;
+  }
+
+  body .app-shell.feed-active .page-content .author-details strong,
+  body .app-shell.feed-active .page-content .comment-heading strong {
+    color: var(--feed-text);
+    font-size: 13px;
+  }
+
+  body .app-shell.feed-active .page-content .author-details time,
+  body .app-shell.feed-active .page-content .comment-heading time,
+  body .app-shell.feed-active .page-content .academic-meta {
+    color: var(--feed-muted);
+    font-size: 10px;
+  }
+
+  body .app-shell.feed-active .page-content .publication-actions button,
+  body .app-shell.feed-active .page-content .comment-actions button {
+    color: #b8a5ff;
+  }
+
+  body .app-shell.feed-active .page-content .publication-actions {
+    display: block;
+    flex: 0 0 30px;
+    margin-left: auto;
+    position: relative;
+  }
+
+  body .app-shell.feed-active .page-content .publication-actions > summary {
+    align-items: center;
+    background: #1b2540;
+    border: 1px solid #303a58;
+    border-radius: 50%;
+    color: #e5e6f4;
+    cursor: pointer;
+    display: flex;
+    font-size: 19px;
+    height: 29px;
+    justify-content: center;
+    list-style: none;
+    width: 29px;
+  }
+
+  body .app-shell.feed-active .page-content .publication-actions > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  body .app-shell.feed-active .page-content .publication-action-menu {
+    background: #1b2540;
+    border: 1px solid #303a58;
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    display: none;
+    min-width: 120px;
+    padding: 4px;
+    position: absolute;
+    right: 0;
+    top: 34px;
+    z-index: 5;
+  }
+
+  body .app-shell.feed-active .page-content .publication-actions[open] .publication-action-menu {
+    display: grid;
+  }
+
+  body .app-shell.feed-active .page-content .publication-action-menu button {
+    border-radius: 7px;
+    display: block;
+    font-size: 11px;
+    min-height: 34px;
+    padding: 5px 8px;
+    text-align: left;
+    width: 100%;
+  }
+
+  body .app-shell.feed-active .page-content .publication-content {
+    color: #f0f1fb;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 11px 0;
+  }
+
+  body .app-shell.feed-active .page-content .publication-image {
+    border-radius: 14px;
+    margin: 10px 0;
+    max-height: 440px;
+    width: 100%;
+  }
+
+  body .app-shell.feed-active .page-content .post-hashtags span {
+    color: #c5b7ff;
+  }
+
+  body .app-shell.feed-active .page-content .publication-footer,
+  body .app-shell.feed-active .page-content .comment-form {
+    border-color: var(--feed-border);
+  }
+
+  body .app-shell.feed-active .page-content .publication-footer {
+    color: var(--feed-muted);
+    font-size: 11px;
+    padding: 9px 0;
+  }
+
+  body .app-shell.feed-active .page-content .reaction-picker button {
+    background: #1b2540;
+    border-color: #303a58;
+    color: #e5e6f4;
+  }
+
+  body .app-shell.feed-active .page-content .reaction-picker button.selected {
+    background: #332a5d;
+    border-color: #7460cf;
+    color: #e5ddff;
+  }
+
+  body .app-shell.feed-active .page-content .comments-section {
+    padding-bottom: 10px;
+  }
+
+  body .app-shell.feed-active .page-content .comment-avatar {
+    background: #282448;
+    border-color: #4a4276;
+    color: #d8ccff;
+  }
+
+  body .app-shell.feed-active .page-content .comment-body > p {
+    color: #d5d8e8;
+    font-size: 12px;
+  }
+
+  body .app-shell.feed-active .page-content .comment-form input {
+    background: #0d1428;
+    border-color: #303a58;
+    color: var(--feed-text);
+  }
+
+  body .app-shell.feed-active .page-content .comment-form button {
+    color: #b9a5ff;
+  }
+
+  body .app-shell.feed-active .page-content .comment-composer-fields .emoji-picker button {
+    background: #1b2540;
+    border-color: #303a58;
+  }
+
+  body .app-shell.feed-active .page-content .hashtag-management h2,
+  body .app-shell.feed-active .page-content .hashtag-management .section-kicker {
+    color: var(--feed-text);
+  }
+
+  body .app-shell.feed-active .page-content .feed-state {
+    color: var(--feed-muted);
+  }
+
+  .app-shell.feed-active .sidebar {
+    display: none;
+  }
+
+  .app-shell.feed-active .main-area {
+    margin: 0 0 78px;
+  }
+
+  .app-shell.feed-active .feed-mobile-nav {
+    align-items: center;
+    background: linear-gradient(180deg, #111a30, #0b1225);
+    border-top: 1px solid #26314f;
+    bottom: 0;
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.24);
+    display: flex;
+    height: 74px;
+    justify-content: space-around;
+    left: 0;
+    padding: 5px 8px 7px;
+    position: fixed;
+    right: 0;
+    z-index: 4;
+  }
+
+  .app-shell.feed-active .feed-mobile-nav a {
+    align-items: center;
+    color: #a6aec8;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    font-size: 9px;
+    gap: 2px;
+    justify-content: center;
+    min-width: 0;
+    text-decoration: none;
+  }
+
+  .app-shell.feed-active .feed-mobile-nav-icon {
+    align-items: center;
+    display: inline-flex;
+    font-size: 19px;
+    height: 25px;
+    justify-content: center;
+    width: 28px;
+  }
+
+  .app-shell.feed-active .feed-mobile-nav a.active {
+    color: #b39cff;
+  }
+
+  .app-shell.feed-active .feed-mobile-nav .feed-mobile-create {
+    flex: 0 0 48px;
+  }
+
+  .app-shell.feed-active .feed-mobile-create-icon {
+    align-items: center;
+    background: linear-gradient(145deg, #8b62ff, #5736d1);
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(105, 71, 225, 0.46);
+    color: #fff;
+    display: flex;
+    font-size: 26px;
+    height: 39px;
+    justify-content: center;
+    line-height: 1;
+    width: 39px;
+  }
+}

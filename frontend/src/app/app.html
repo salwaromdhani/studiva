@@ -1,0 +1,129 @@
+<div class="app-shell" [class.feed-active]="isFeedPage">
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <!-- Navigation persistante sur ordinateur; la variante mobile du fil est rendue séparément. -->
+  <aside class="sidebar">
+    <a class="brand" routerLink="/etudiants" aria-label="Studiva, accueil">
+      <img class="brand-logo" src="/assets/studiva-logo.png" alt="" />
+      <span>Studiva</span>
+    </a>
+
+    <div class="sidebar-label">MENU</div>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a routerLink="/etudiants" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" aria-label="Communauté" title="Communauté">
+        <span class="nav-icon">⌂</span><span class="nav-label-desktop">Communauté</span><span class="nav-label-mobile">Accueil</span>
+      </a>
+      <a routerLink="/agenda" routerLinkActive="active" ariaCurrentWhenActive="page" aria-label="Agenda du campus" title="Agenda du campus">
+        <span class="nav-icon">▦</span><span class="nav-label-desktop">Agenda du campus</span><span class="nav-label-mobile">Agenda</span>
+      </a>
+      <a routerLink="/fil-actualite" routerLinkActive="active" ariaCurrentWhenActive="page" aria-label="Fil d’actualité" title="Fil d’actualité">
+        <span class="nav-icon">▤</span><span class="nav-label-desktop">Fil d’actualité</span><span class="nav-label-mobile">Fil</span>
+      </a>
+      <a routerLink="/messages" routerLinkActive="active" ariaCurrentWhenActive="page" aria-label="Messages privés" title="Messages privés">
+        <span class="nav-icon">✉</span><span class="nav-label-desktop">Messages privés</span><span class="nav-label-mobile">Messages</span>
+      </a>
+      <a class="mobile-create-link" routerLink="/etudiants/nouveau" routerLinkActive="active" ariaCurrentWhenActive="page" aria-label="Ajouter un étudiant" title="Ajouter un étudiant">
+        <span class="nav-icon">＋</span><span class="nav-label-desktop">Ajouter un étudiant</span><span class="nav-label-mobile">Créer</span>
+      </a>
+    </nav>
+    <a class="campus-note" routerLink="/agenda" aria-label="Découvrir l’agenda et la vie du campus">
+      <span class="campus-note-icon" aria-hidden="true">✦</span>
+      <span class="campus-note-copy">
+        <strong>Le campus en mouvement</strong>
+        <small>Rencontres, actualités et rendez-vous réunis.</small>
+      </span>
+      <span class="campus-note-arrow" aria-hidden="true">↗</span>
+    </a>
+  </aside>
+
+  <!-- Cinq raccourcis adaptés au fil mobile; la messagerie reste accessible dans l’en-tête. -->
+  <nav *ngIf="isFeedPage" class="feed-mobile-nav" aria-label="Navigation mobile">
+    <a routerLink="/fil-actualite" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="feed-mobile-nav-icon" aria-hidden="true">⌂</span>
+      <span>Accueil</span>
+    </a>
+    <a routerLink="/etudiants" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+      <span class="feed-mobile-nav-icon" aria-hidden="true">⌕</span>
+      <span>Explorer</span>
+    </a>
+    <a class="feed-mobile-create" routerLink="/fil-actualite" fragment="feed-composer" aria-label="Aller au formulaire de publication">
+      <span class="feed-mobile-create-icon" aria-hidden="true">＋</span>
+    </a>
+    <a routerLink="/agenda" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="feed-mobile-nav-icon" aria-hidden="true">▦</span>
+      <span>Agenda</span>
+    </a>
+    <a
+      [routerLink]="activeStudentId ? ['/etudiants', activeStudentId] : ['/etudiants']"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: false }"
+      ariaCurrentWhenActive="page"
+    >
+      <span class="feed-mobile-nav-icon" aria-hidden="true">♙</span>
+      <span>Profil</span>
+    </a>
+  </nav>
+
+  <!-- La barre supérieure fournit le contexte de page et le sélecteur de profil actif. -->
+  <main class="main-area" id="main-content" tabindex="-1">
+    <header class="topbar">
+      <a class="mobile-feed-brand" routerLink="/fil-actualite" aria-label="Studiva, fil d’actualité">
+        <img src="/assets/studiva-logo.png" alt="" />
+        <span>Studiva</span>
+      </a>
+      <div class="breadcrumb"><span>Votre campus</span><span class="breadcrumb-separator">/</span><strong>{{ currentSection }}</strong></div>
+      <div class="topbar-actions">
+        <a class="mobile-inbox" routerLink="/messages" aria-label="Ouvrir les messages privés">
+          <span aria-hidden="true">✉</span>
+        </a>
+        <label class="active-profile">
+          <span class="today-label">Profil actif</span>
+          <select
+            class="active-profile-select"
+            aria-label="Profil étudiant actif pour les actions sociales"
+            [value]="activeStudentId"
+            [disabled]="profileLoading || !students.length"
+            (change)="selectActiveStudent($event)"
+          >
+            <option value="">{{ profileLoading ? 'Chargement...' : 'Choisir un profil' }}</option>
+            <option *ngFor="let student of students" [value]="student.id" [selected]="isActiveStudent(student)">
+              {{ student.prenom }} {{ student.nom }}
+            </option>
+          </select>
+        </label>
+        <img class="topbar-logo" src="/assets/studiva-logo.png" alt="Logo Studiva" />
+        <span class="topbar-avatar desktop-profile-avatar" [attr.aria-label]="activeStudentId ? 'Profil actif' : 'Studiva'">
+          <img *ngIf="activeStudentPhotoUrl; else activeProfileInitials" [src]="activeStudentPhotoUrl" alt="" />
+          <ng-template #activeProfileInitials>{{ activeStudentInitials }}</ng-template>
+        </span>
+        <!-- Sur mobile, l’avatar ouvre le sélecteur au lieu d’occuper l’en-tête avec le nom complet. -->
+        <details *ngIf="isFeedPage" class="mobile-profile-switcher">
+          <summary aria-label="Changer le profil actif">
+            <span class="topbar-avatar">
+              <img *ngIf="activeStudentPhotoUrl; else mobileActiveProfileInitials" [src]="activeStudentPhotoUrl" alt="" />
+              <ng-template #mobileActiveProfileInitials>{{ activeStudentInitials }}</ng-template>
+            </span>
+          </summary>
+          <label class="mobile-profile-options">
+            <span>Profil actif</span>
+            <select
+              aria-label="Profil étudiant actif pour les actions sociales"
+              [value]="activeStudentId"
+              [disabled]="profileLoading || !students.length"
+              (change)="selectActiveStudent($event)"
+            >
+              <option value="">{{ profileLoading ? 'Chargement...' : 'Choisir un profil' }}</option>
+              <option *ngFor="let student of students" [value]="student.id" [selected]="isActiveStudent(student)">
+                {{ student.prenom }} {{ student.nom }}
+              </option>
+            </select>
+          </label>
+        </details>
+      </div>
+    </header>
+    <p *ngIf="profileError" class="profile-select-error" role="alert">{{ profileError }}</p>
+    <div class="page-content">
+      <router-outlet />
+    </div>
+  </main>
+</div>
