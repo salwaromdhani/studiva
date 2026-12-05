@@ -13,7 +13,7 @@ export const routes: Routes = [
   {
     path: 'agenda',
     loadComponent: () =>
-      import('./components/agenda/agenda-page').then((module) => module.AgendaPage),
+      import('./agenda-page/agenda-page').then((module) => module.AgendaPage),
   },
   {
     path: 'fil-actualite',
