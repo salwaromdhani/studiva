@@ -3,7 +3,7 @@ import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { StudentCard } from '../student-card/student-card';
-import { StudentSearchPipe } from '../../service/student-search-pipe';
+import { StudentSearchPipe } from '../../pipes/student-search-pipe';
 import { Student } from '../../model/student';
 import { StudentService } from '../../service/student.service';
 import { AnneeEtude, FILIERES, NiveauEtude, anneesPourNiveau, filieresPourNiveau } from '../../model/filieres';
@@ -30,6 +30,7 @@ export class StudentListPage implements OnInit {
   loading = true;
   errorMessage = '';
   successMessage = '';
+  deleteError = '';
 
   get contactCount(): number {
     return this.students.filter((student) => student.email.trim().length > 0).length;
@@ -90,7 +91,7 @@ export class StudentListPage implements OnInit {
     }
 
     this.successMessage = '';
-    this.errorMessage = '';
+    this.deleteError = '';
     this.studentService.deleteStudent(id).subscribe({
       next: () => {
         this.students = this.students.filter((item) => item.id !== id);
@@ -98,7 +99,8 @@ export class StudentListPage implements OnInit {
         this.changeDetector.markForCheck();
       },
       error: () => {
-        this.errorMessage = 'La suppression a échoué. Réessayez.';
+        // Message séparé : la liste reste affichée même si la suppression échoue.
+        this.deleteError = 'La suppression a échoué. Le profil n’a pas été supprimé.';
         this.changeDetector.markForCheck();
       },
     });
